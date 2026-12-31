@@ -1,0 +1,7 @@
+{
+  "name": "strategyforge-website",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "^11.4.1"
+  }
+}

@@ -460,7 +460,8 @@ details p{color:#D9D5CC;margin:0 0 18px}
       <div class="two"><div class="f"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div><div class="f"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required></div></div>
       <div class="f"><label for="c-topic">What's it about?</label><select id="c-topic"><option value="coaching">1-on-1 coaching call</option><option value="report">Custom opposition report</option><option value="workshop">Team or school workshop</option><option value="licence">School or club licence</option><option value="partner">Partnership or sponsorship</option><option value="other">Something else</option></select></div>
       <div class="f"><label for="c-org">Club, school or organisation</label><input id="c-org" autocomplete="organization"></div>
-      <div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="5" required></textarea></div>
+      <div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="5" maxlength="5000" required></textarea></div>
+      <div hidden><label for="c-website">Leave this empty</label><input id="c-website" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit" style="width:100%">Send message</button>
       <p class="msg" id="c-out" role="status"></p>
     </form>
@@ -527,13 +528,16 @@ menu.addEventListener("click",()=>{const o=links.classList.toggle("open");menu.s
 links.addEventListener("click",e=>{if(e.target.tagName==="A"){links.classList.remove("open");menu.setAttribute("aria-expanded",false)}});
 document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",()=>{$("#c-topic").value=a.dataset.topic}));
 
-/* forms: no backend yet, so say so honestly */
+/* forms: the contact form emails info@ through /api/contact; sign-up is not connected yet, so say so honestly */
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 $("#signup").addEventListener("submit",e=>{e.preventDefault();const em=$("#s-email").value.trim();
  $("#s-msg").textContent=okEmail(em)?"Thanks. Sign-ups open with the store on 12 January; for now, email info@strategyforgefootball.com and we'll add you.":"Please enter a valid email address."});
-$("#enquiry").addEventListener("submit",e=>{e.preventDefault();
+$("#enquiry").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#c-out");if(btn.disabled)return;
  if(!$("#c-name").value.trim()||!okEmail($("#c-email").value.trim())||!$("#c-msg").value.trim()){$("#c-out").textContent="Please fill in your name, email and message.";return}
- $("#c-out").textContent="This form isn't connected yet. Please send your message to info@strategyforgefootball.com and we'll reply within one working day."});
+ btn.disabled=true;out.textContent="Sending...";let ok=false;
+ try{const r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("#c-name").value,email:$("#c-email").value.trim(),topic:$("#c-topic").value,org:$("#c-org").value,message:$("#c-msg").value,website:$("#c-website").value})});ok=r.ok&&(await r.json()).ok===true}catch{}
+ btn.disabled=false;if(ok)f.reset();
+ out.textContent=ok?"Thank you. Your message has been sent, and we'll reply within one working day.":"Sorry, your message didn't send. Please email info@strategyforgefootball.com and we'll reply within one working day."});
 
 /* the six-second press */
 const NS="http://www.w3.org/2000/svg";
