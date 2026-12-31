@@ -47,7 +47,7 @@ module.exports = async (req, res) => {
 
   if (!process.env.MAIL_PASSWORD) {
     console.error("contact: MAIL_PASSWORD is not set");
-    return res.status(503).json({ ok: false, error: "unavailable" });
+    return res.status(503).json({ ok: false, error: "not_configured" });
   }
   if (tooMany(String(req.headers["x-forwarded-for"] || "").split(",")[0].trim()))
     return res.status(429).json({ ok: false, error: "busy" });
@@ -67,6 +67,6 @@ module.exports = async (req, res) => {
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error("contact: send failed", e.code || "", e.responseCode || "");
-    return res.status(502).json({ ok: false, error: "unavailable" });
+    return res.status(502).json({ ok: false, error: e.code === "EAUTH" ? "mailbox_login" : "mail_server" });
   }
 };
