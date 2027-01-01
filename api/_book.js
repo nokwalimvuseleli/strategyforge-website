@@ -11,10 +11,10 @@ const { open } = require("./_list");
 
 const FREE = {
   folder: "SFF free book", subject: "SFF free book", label: "Free book", file: "StrategyForge-The-1-3-4-3-Coachbook.pdf",
-  sha: "0a7d1dabfbf9f425dd46dd952054a6a87def59eba1ccc3174b7e4570e658bc40",
+  sha: "f3e75bc4b0ca4a08599e4f7ccd23f1846bcac562681ac8804b730d6ed02ee2bb",
 };
 /* Earlier editions, newest first. Sign-ups get one only while the current book has not reached the mailbox yet. */
-const EARLIER = ["7c6307de43bc1b01f2425aba595e0079399148fa0b2461b54bc868238471459f", "a5d27f3216dcd1fb145d89508eb6b9a38ba4c3ad7b1d36c5064d46e5e1a3def2"];
+const EARLIER = ["0a7d1dabfbf9f425dd46dd952054a6a87def59eba1ccc3174b7e4570e658bc40", "7c6307de43bc1b01f2425aba595e0079399148fa0b2461b54bc868238471459f", "a5d27f3216dcd1fb145d89508eb6b9a38ba4c3ad7b1d36c5064d46e5e1a3def2"];
 const paid = b => ({ folder: "SFF paid books", subject: `SFF paid book: ${b.name}`, label: "Paid book", file: b.file, sha: b.sha });
 const print = pdf => createHash("sha256").update(pdf).digest("hex");
 
