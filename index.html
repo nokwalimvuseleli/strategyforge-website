@@ -362,9 +362,9 @@ body .count .when{background:none;border:0;box-shadow:none}
 <section class="band warm" id="free">
   <div class="wrap free">
     <div>
-      <span class="plan">Free · drops 12 January</span>
+      <span class="plan">Free · sign up now</span>
       <h2>The 4-Week Pressing Starter Pack.</h2>
-      <p class="lead">Four session plans with diagrams and coaching points, free for your email address. Then one breakdown, one drill and one useful idea every Friday in Forge Notes.</p>
+      <p class="lead">Four session plans with diagrams and coaching points, free when you sign up. Then one breakdown, one drill and one useful idea every Friday in Forge Notes.</p>
       <div class="week">
         <div><b>Monday</b><span>Match breakdown: one key pattern from the weekend</span></div>
         <div><b>Tuesday</b><span>Drill of the week on the WhatsApp channel</span></div>
@@ -374,10 +374,12 @@ body .count .when{background:none;border:0;box-shadow:none}
     </div>
     <form class="form" id="signup" novalidate>
       <h3>Send me the free pack</h3>
-      <p class="muted" style="font-size:15px">We'll email it the moment it goes live. Unsubscribe whenever you like.</p>
+      <p class="muted" style="font-size:15px">Sign up now and we'll email it the moment it goes live. Unsubscribe whenever you like.</p>
       <div class="f"><label for="s-name">First name</label><input id="s-name" name="name" autocomplete="given-name"></div>
       <div class="f"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" placeholder="you@club.com" required></div>
+      <div class="f"><label for="s-phone">Cellphone number, with country code</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 7700 900123" maxlength="40" required></div>
       <div class="f"><label for="s-role">I coach</label><select id="s-role" name="role"><option>A school team</option><option>A grassroots or junior club</option><option>An amateur or semi-pro side</option><option>I'm a fan or aspiring analyst</option><option>I'm a player</option></select></div>
+      <div hidden><label for="s-website">Leave this empty</label><input id="s-website" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit" style="width:100%">Send me the pack</button>
       <p class="msg" id="s-msg" role="status"></p>
     </form>
@@ -523,10 +525,17 @@ menu.addEventListener("click",()=>{const o=links.classList.toggle("open");menu.s
 links.addEventListener("click",e=>{if(e.target.tagName==="A"){links.classList.remove("open");menu.setAttribute("aria-expanded",false)}});
 document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",()=>{$("#c-topic").value=a.dataset.topic}));
 
-/* forms: the contact form emails info@ through /api/contact; sign-up is not connected yet, so say so honestly */
+/* forms: the contact form emails info@ through /api/contact; the free pack sign-up does the same through /api/signup */
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-$("#signup").addEventListener("submit",e=>{e.preventDefault();const em=$("#s-email").value.trim();
- $("#s-msg").textContent=okEmail(em)?"Thanks. Sign-ups open with the store on 12 January; for now, email info@strategyforgefootball.com and we'll add you.":"Please enter a valid email address."});
+const okPhone=v=>/^\+?[\d\s().-]+$/.test(v)&&/^\d{7,15}$/.test(v.replace(/\D/g,""));
+$("#signup").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#s-msg");if(btn.disabled)return;
+ const email=$("#s-email").value.trim(),phone=$("#s-phone").value.trim();
+ if(!okEmail(email)){out.textContent="Please enter a valid email address.";return}
+ if(!okPhone(phone)){out.textContent="Please enter a valid cellphone number, with your country code.";return}
+ btn.disabled=true;out.textContent="Signing you up...";let ok=false;
+ try{const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("#s-name").value,email,phone,role:$("#s-role").value,website:$("#s-website").value})});ok=r.ok&&(await r.json()).ok===true}catch{}
+ btn.disabled=false;if(ok)f.reset();
+ out.textContent=ok?"You're signed up. We'll email you the free pack the moment it goes live.":"Sorry, your sign-up didn't go through. Please email info@strategyforgefootball.com and we'll add you."});
 $("#enquiry").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#c-out");if(btn.disabled)return;
  if(!$("#c-name").value.trim()||!okEmail($("#c-email").value.trim())||!$("#c-msg").value.trim()){$("#c-out").textContent="Please fill in your name, email and message.";return}
  btn.disabled=true;out.textContent="Sending...";let ok=false;
