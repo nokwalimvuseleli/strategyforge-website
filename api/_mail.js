@@ -20,7 +20,7 @@ const tooMany = ip => {
 };
 
 /* Wraps one form. read(body) returns null when the details are not valid, or else the emails to send:
-   owner(delivered) is the email to the info@ mailbox, and visitor, if given, is sent to the person first.
+   owner(delivered) is the email to the info@ mailbox, and visitor(), if given, makes the email that is sent to the person first.
    save, if given, stores the details while the visitor email is sent.
    A failed visitor email never loses the sign-up: the owner is still told, with delivered set to false. */
 module.exports = { MAILBOX, okEmail, line, handler: (form, read) => async (req, res) => {
@@ -56,7 +56,7 @@ module.exports = { MAILBOX, okEmail, line, handler: (form, read) => async (req, 
   const send = async () => {
     if (!mails.visitor) return false;
     try {
-      await post.sendMail({ from: { name: "StrategyForge Football", address: MAILBOX }, ...mails.visitor });
+      await post.sendMail({ from: { name: "StrategyForge Football", address: MAILBOX }, ...await mails.visitor() });
       return true;
     } catch (e) { failed(e); return false; }
   };

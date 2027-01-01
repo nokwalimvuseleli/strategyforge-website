@@ -1,10 +1,9 @@
 /* Free pack sign-up: emails The 3-4-3 ebook to the person, and their details to the info@ mailbox.
-   Each sign-up is also kept for the list, see _list.js. */
-const path = require("path");
+   Each sign-up is also kept for the list, see _list.js. The ebook comes from the mailbox, see _book.js. */
 const { okEmail, line, handler } = require("./_mail");
 const { cell, save } = require("./_list");
+const { book } = require("./_book");
 
-const EBOOK = path.join(__dirname, "_files", "StrategyForge-The-3-4-3.pdf");
 const okPhone = v => /^\+?[\d\s().-]+$/.test(v) && /^\d{7,15}$/.test(v.replace(/\D/g, ""));
 /* Anyone can type any name and address here, so only a plain name goes into the email we send out. */
 const plainName = v => /^[\p{L}\p{M}][\p{L}\p{M}' -]{0,29}$/u.test(v) ? v : "";
@@ -15,7 +14,7 @@ module.exports = handler("signup", b => {
   const first = plainName(name.split(" ")[0]);
 
   return {
-    visitor: {
+    visitor: async () => ({
       to: email,
       subject: "Your free ebook: The 3-4-3",
       text: `${first ? `Hi ${first},` : "Hi,"}
@@ -28,8 +27,8 @@ You'll also get Forge Notes, our Friday email with one breakdown, one drill and 
 
 StrategyForge Football
 https://www.strategyforgefootball.com/`,
-      attachments: [{ filename: "StrategyForge-The-3-4-3.pdf", path: EBOOK, contentType: "application/pdf" }],
-    },
+      attachments: [{ filename: "StrategyForge-The-3-4-3.pdf", content: await book(), contentType: "application/pdf" }],
+    }),
     save: () => save({ name, club, email, phone }),
     owner: delivered => ({
       replyTo: { name, address: email },
