@@ -10,9 +10,11 @@ const { MAILBOX } = require("./_mail");
 const { open } = require("./_list");
 
 const FREE = {
-  folder: "SFF free book", subject: "SFF free book", label: "Free book", file: "StrategyForge-The-3-4-3-Coachbook.pdf",
-  sha: "a5d27f3216dcd1fb145d89508eb6b9a38ba4c3ad7b1d36c5064d46e5e1a3def2",
+  folder: "SFF free book", subject: "SFF free book", label: "Free book", file: "StrategyForge-The-1-3-4-3-Coachbook.pdf",
+  sha: "7c6307de43bc1b01f2425aba595e0079399148fa0b2461b54bc868238471459f",
 };
+/* The edition before this one. Sign-ups get it only while the current one has not reached the mailbox yet. */
+const FREE_BEFORE = { ...FREE, sha: "a5d27f3216dcd1fb145d89508eb6b9a38ba4c3ad7b1d36c5064d46e5e1a3def2" };
 const paid = b => ({ folder: "SFF paid books", subject: `SFF paid book: ${b.name}`, label: "Paid book", file: b.file, sha: b.sha });
 const print = pdf => createHash("sha256").update(pdf).digest("hex");
 
@@ -70,4 +72,5 @@ const ready = async books => {
   });
   for (const b of missing) await get(b);
 };
-module.exports = { book: () => get(FREE), paidBook: b => get(paid(b)), ready };
+const free = () => get(FREE).catch(e => { console.error("book: sending the earlier free book", e.code || e.name); return get(FREE_BEFORE); });
+module.exports = { book: free, paidBook: b => get(paid(b)), ready };
