@@ -13,7 +13,7 @@ p{margin:0 0 1em;max-width:66ch}.muted{color:var(--steel)}
 :focus-visible{outline:3px solid var(--molten);outline-offset:3px}
 .top{position:sticky;top:0;z-index:20;background:rgba(21,23,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}.brand img{width:34px;height:42px!important}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}.brand img{width:46px;height:60px!important}.foot .brand img{width:92px;height:121px!important}@media(max-width:600px){.brand img{width:40px;height:53px!important}}
 .word{font:700 19px/1 Cinzel,serif;letter-spacing:.02em}.word b{color:var(--molten);font-weight:700}.word small{display:block;font:500 10px/1 var(--m);letter-spacing:.5em;color:var(--steel);margin-top:5px}
 .links{display:flex;gap:4px;margin:0 0 0 auto;padding:0;list-style:none;flex-wrap:wrap}.links a{display:block;padding:10px 12px;text-decoration:none;font:600 15px var(--sub);color:var(--steel);border-radius:6px}.links a:hover{color:var(--chalk)}
 .nav .btn{min-height:42px;padding:0 16px;flex:none}
