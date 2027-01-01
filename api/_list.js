@@ -58,7 +58,7 @@ const people = async (box, folder, search) => {
 };
 
 module.exports = {
-  cell, parse,
+  cell, parse, open,
   /* Keeps one sign-up. Never throws: if it fails, the email in the inbox still brings the person onto the list. */
   save: async person => {
     try {
