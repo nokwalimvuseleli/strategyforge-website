@@ -4,7 +4,7 @@ const { okEmail, line, handler } = require("./_mail");
 const { cell, save } = require("./_list");
 
 /* The ebook lives in Google Drive, not in this repository. It is fetched once and then kept in memory. */
-const EBOOK = "https://drive.usercontent.google.com/download?id=1ft2CldInrs9w_wh4zEZzU4nd4nRm0aev&export=download";
+const EBOOK = "https://drive.usercontent.google.com/download?id=15gvAZyxXBeweSghMKD22b9wIgmzGnubc&export=download";
 let ebook;
 const getEbook = async () => {
   if (ebook) return ebook;
