@@ -84,7 +84,7 @@ body .top{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;bord
 .top::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(18,20,25,.68);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .links a{position:relative;transition:color .2s}.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .links a:hover::after,.links a[aria-current]::after{transform:scaleX(1)}body .links a[aria-current]{color:var(--chalk)}
-@media(max-width:1150px){body .links{background:#15171C}.links.open{animation:drop .28s var(--ease)}.links a::after{display:none}}
+@media(max-width:1239px){body .links{background:#15171C}.links.open{animation:drop .28s var(--ease)}.links a::after{display:none}}
 @keyframes drop{from{opacity:0;transform:translateY(-10px)}}
 @supports(animation-timeline:scroll()){.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--ember),var(--molten));transform:scaleX(0);transform-origin:left;animation:grow linear both;animation-timeline:scroll(root)}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -128,7 +128,7 @@ body .count .when{background:none;border:0;box-shadow:none}
 .links{display:flex;gap:4px;margin:0 0 0 auto;padding:0;list-style:none;flex-wrap:wrap}.links a{display:block;padding:10px 12px;text-decoration:none;font:600 15px var(--sub);color:var(--steel);border-radius:6px}.links a:hover{color:var(--chalk)}
 .nav .btn{min-height:42px;padding:0 16px;flex:none}
 .menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--chalk);border-radius:6px;min-height:44px;padding:0 14px;font:600 15px var(--sub)}
-@media(max-width:1150px){.menu{display:block}.nav .btn{display:none}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--anvil);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{font-size:17px}}
+@media(max-width:1239px){.menu{display:block}.nav .btn{display:none}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--anvil);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{font-size:17px}}
 </style>
 <header class="top">
   <nav class="nav" aria-label="Main">
@@ -136,7 +136,7 @@ body .count .when{background:none;border:0;box-shadow:none}
     <button class="cart-btn" id="cart" type="button">Cart <b id="cart-n" hidden></b></button>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
     <ul class="links" id="links">
-      <li><a href="#coachbooks">Coachbooks</a></li><li><a href="#templates">Templates</a></li><li><a href="#coaching">Coaching</a></li><li><a href="#blog">Blog</a></li><li><a href="#tools-and-partners">Tools and Partners</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="#coachbooks">Coachbooks</a></li><li><a href="#templates">Templates</a></li><li><a href="#coaching">Coaching</a></li><li><a href="#courses">Courses</a></li><li><a href="#blog">Blog</a></li><li><a href="#tools-and-partners">Tools and Partners</a></li><li><a href="#contact">Contact</a></li>
     </ul>
     <a class="btn" href="#free">Get the free pack</a>
   </nav>
@@ -228,7 +228,7 @@ body .count .when{background:none;border:0;box-shadow:none}
 .books .buy{width:100%;margin-top:14px;padding:0 10px}
 .cart-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;flex:none;border:1px solid var(--line);border-radius:6px;background:none;color:var(--chalk);font:600 15px var(--sub);cursor:pointer}.cart-btn:hover{border-color:var(--molten)}
 .cart-btn b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--molten);color:#15171C;font:600 13px/1 var(--m)}.cart-btn b[hidden]{display:none}
-@media(min-width:1151px){.cart-btn{order:1}.nav .btn{order:2}}@media(max-width:1150px){.cart-btn{margin-left:auto}.nav .menu{margin-left:0}}@media(min-width:1151px){.nav{gap:14px}.nav .links{gap:0;flex-wrap:nowrap}.nav .links a{padding:10px 9px;white-space:nowrap}}@media(max-width:600px){.nav{gap:8px}.cart-btn,.nav .menu{padding:0 10px}.nav .brand{gap:7px}.nav .word{font-size:15px}.nav .word small{font-size:9px}}@media(max-width:350px){.nav .word{display:none}}
+@media(min-width:1240px){.cart-btn{order:1}.nav .btn{order:2}}@media(max-width:1239px){.cart-btn{margin-left:auto}.nav .menu{margin-left:0}}@media(min-width:1240px){.nav{gap:14px}.nav .links{gap:0;flex-wrap:nowrap}.nav .links a{padding:10px 6px;white-space:nowrap}}@media(max-width:600px){.nav{gap:8px}.cart-btn,.nav .menu{padding:0 10px}.nav .brand{gap:7px}.nav .word{font-size:15px}.nav .word small{font-size:9px}}@media(max-width:350px){.nav .word{display:none}}
 .shop{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:clamp(18px,4vw,28px);border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--chalk);box-shadow:0 30px 80px #000}
 .shop::backdrop{background:rgba(9,10,13,.75)}.shop h3{font:400 26px/1.1 var(--h);text-transform:uppercase;margin:0 0 14px}.shop label{display:block;font:600 15px var(--sub);margin:18px 0 6px}
 .shop ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.shop li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font:600 16px/1.25 var(--sub)}.shop li img{border-radius:4px}
@@ -438,6 +438,19 @@ body .count .when{background:none;border:0;box-shadow:none}
 </section>
 
 <style>
+.cards.courses{grid-template-columns:repeat(4,minmax(0,1fr))}.courses .btn{width:100%;margin-top:14px;padding:0 10px}
+@media(max-width:1000px){.cards.courses{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cards.courses{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band warm" id="courses">
+  <div class="wrap">
+    <span class="plan">Courses</span>
+    <h2>Courses, $38.78 each.</h2>
+    <p class="lead muted">Four courses for coaches, scouts and analysts. Ask about the one you want, and we'll confirm how it works before you pay.</p>
+    <div class="cards courses" id="courseCards"></div>
+  </div>
+</section>
+
+<style>
 .who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
 .who div{border:1px solid var(--line);border-radius:12px;padding:22px}.who h3{font-size:18px}.who p{font-size:15px;color:var(--steel);margin:0}
 .who span{display:block;font:600 13px var(--m);color:var(--molten);margin-bottom:10px}
@@ -597,7 +610,7 @@ details p{color:#D9D5CC;margin:0 0 18px}
     </div>
     <form class="form" id="enquiry" novalidate>
       <div class="two"><div class="f"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div><div class="f"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required></div></div>
-      <div class="f"><label for="c-topic">What's it about?</label><select id="c-topic"><option value="coaching">Game model, workflow and technical team installation</option><option value="report">Custom opposition report</option><option value="licence">School or club licence</option><option value="partner">Partnership or sponsorship</option><option value="other">Something else</option></select></div>
+      <div class="f"><label for="c-topic">What's it about?</label><select id="c-topic"><option value="coaching">Game model, workflow and technical team installation</option><option value="report">Custom opposition report</option><option value="course">A course</option><option value="licence">School or club licence</option><option value="partner">Partnership or sponsorship</option><option value="other">Something else</option></select></div>
       <div class="f"><label for="c-org">Club, school or organisation</label><input id="c-org" autocomplete="organization"></div>
       <div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="5" maxlength="5000" required></textarea></div>
       <div hidden><label for="c-website">Leave this empty</label><input id="c-website" tabindex="-1" autocomplete="off"></div>
@@ -624,7 +637,7 @@ details p{color:#D9D5CC;margin:0 0 18px}
       <p class="tagl">Read the game. <span>Forge the plan.</span></p>
       <p class="muted" style="font-size:15px">Tactical coachbooks, coaching templates and analysis for any coach, anywhere. #StrategyForge #ForgeThePlan</p>
     </div>
-    <div><h4>Shop</h4><ul><li><a href="#coachbooks">Forge Coachbooks</a></li><li><a href="#templates">Forge Templates</a></li><li><a href="#free">Free starter pack</a></li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="#coachbooks">Forge Coachbooks</a></li><li><a href="#templates">Forge Templates</a></li><li><a href="#courses">Courses</a></li><li><a href="#free">Free starter pack</a></li></ul></div>
     <div><h4>Coaching</h4><ul><li><a href="#work-with-us">Team installation</a></li><li><a href="#coaching">Opposition reports</a></li><li><a href="#contact">Club licences</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="#tools-and-partners">Tools and Partners</a></li><li><a href="/blog">Blog</a></li><li><a href="#contact">Partnerships</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
@@ -696,6 +709,17 @@ const coach=[
  {n:"Custom opposition report",d:"Send footage of a named opponent and get their patterns, threats and a plan to beat them. From February.",p:"$110.95"}
 ];
 $("#coachRows").innerHTML=coach.map(c=>`<div class="row"><h3>${c.n}</h3><span class="amt">${c.p}</span><p>${c.d}</p></div>`).join("");
+
+const courses=[
+ {n:"Opponent Analysis Course",d:"Study how the next opponent plays, and turn what you find into a plan for your team."},
+ {n:"Technical Scouting Report Writing Course",d:"Watch a player with a clear purpose, and write a scouting report that others can act on."},
+ {n:"Match Analysis Course",d:"Review a match phase by phase, and pick out what to work on in training next."},
+ {n:"Data Analysis Course",d:"Read football numbers in context, and use them to back up what you see on the pitch."}
+];
+$("#courseCards").innerHTML=courses.map(c=>`<article class="card"><h3>${c.n}</h3><p>${c.d}</p><div class="foot"><span>Course</span><b>$38.78</b></div><a class="btn" href="#contact" data-topic="course" data-course="${c.n}" aria-label="Ask about the ${c.n}">Ask about this course</a></article>`).join("");
+/* name the chosen course in the message, without touching anything the visitor has typed */
+let courseMsg="";
+document.querySelectorAll("[data-course]").forEach(a=>a.addEventListener("click",()=>{const m=$("#c-msg");if(m.value.trim()&&m.value!==courseMsg)return;m.value=courseMsg=`I'd like to know more about the ${a.dataset.course}.`}));
 
 /* launch countdown */
 const launch=new Date("2027-01-01T22:00:00Z");
