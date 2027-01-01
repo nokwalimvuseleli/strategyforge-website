@@ -1,10 +1,10 @@
-/* Free pack sign-up: emails The 3-4-3 ebook to the person, and their details to the info@ mailbox.
+/* Free pack sign-up: emails The 3-4-3 Coachbook to the person, and their details to the info@ mailbox.
    Each sign-up is also kept for the list, see _list.js. */
 const { okEmail, line, handler } = require("./_mail");
 const { cell, save } = require("./_list");
 
 /* The ebook lives in Google Drive, not in this repository. It is fetched once and then kept in memory. */
-const EBOOK = "https://drive.usercontent.google.com/download?id=1WTDSWt9hyaHo-_wgtR-x2SaVC_Yei6uO&export=download";
+const EBOOK = "https://drive.usercontent.google.com/download?id=1ft2CldInrs9w_wh4zEZzU4nd4nRm0aev&export=download";
 let ebook;
 const getEbook = async () => {
   if (ebook) return ebook;
@@ -26,10 +26,10 @@ module.exports = handler("signup", b => {
   return {
     visitor: async () => ({
       to: email,
-      subject: "Your free ebook: The 3-4-3",
+      subject: "Your free book: The 3-4-3 Coachbook",
       text: `${first ? `Hi ${first},` : "Hi,"}
 
-Thank you for signing up. Your free copy of The 3-4-3 is attached to this email as a PDF.
+Thank you for signing up. Your free copy of The 3-4-3 Coachbook is attached to this email as a PDF.
 
 Inside are 48 pages, 36 tactics boards and 20 training sessions, set out as four weeks of five. If you're preparing for your next match, go straight to the matchups on page 29 and the session finder on page 32.
 
@@ -37,7 +37,7 @@ You'll also get Forge Notes, our Friday email with one breakdown, one drill and 
 
 StrategyForge Football
 https://www.strategyforgefootball.com/`,
-      attachments: [{ filename: "StrategyForge-The-3-4-3.pdf", content: await getEbook(), contentType: "application/pdf" }],
+      attachments: [{ filename: "StrategyForge-The-3-4-3-Coachbook.pdf", content: await getEbook(), contentType: "application/pdf" }],
     }),
     save: () => save({ name, club, email, phone }),
     owner: delivered => ({
