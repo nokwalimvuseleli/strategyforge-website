@@ -11,10 +11,10 @@ const { open } = require("./_list");
 
 const FREE = {
   folder: "SFF free book", subject: "SFF free book", label: "Free book", file: "StrategyForge-The-1-3-4-3-Coachbook.pdf",
-  sha: "7c6307de43bc1b01f2425aba595e0079399148fa0b2461b54bc868238471459f",
+  sha: "0a7d1dabfbf9f425dd46dd952054a6a87def59eba1ccc3174b7e4570e658bc40",
 };
-/* The edition before this one. Sign-ups get it only while the current one has not reached the mailbox yet. */
-const FREE_BEFORE = { ...FREE, sha: "a5d27f3216dcd1fb145d89508eb6b9a38ba4c3ad7b1d36c5064d46e5e1a3def2" };
+/* Earlier editions, newest first. Sign-ups get one only while the current book has not reached the mailbox yet. */
+const EARLIER = ["7c6307de43bc1b01f2425aba595e0079399148fa0b2461b54bc868238471459f", "a5d27f3216dcd1fb145d89508eb6b9a38ba4c3ad7b1d36c5064d46e5e1a3def2"];
 const paid = b => ({ folder: "SFF paid books", subject: `SFF paid book: ${b.name}`, label: "Paid book", file: b.file, sha: b.sha });
 const print = pdf => createHash("sha256").update(pdf).digest("hex");
 
@@ -72,5 +72,10 @@ const ready = async books => {
   });
   for (const b of missing) await get(b);
 };
-const free = () => get(FREE).catch(e => { console.error("book: sending the earlier free book", e.code || e.name); return get(FREE_BEFORE); });
+const free = async () => {
+  for (const sha of [FREE.sha, ...EARLIER]) {
+    try { return await get({ ...FREE, sha }); } catch (e) { if (e.code !== "BOOK_MISSING") throw e; console.error("book: free book not in the mailbox yet", sha.slice(0, 8)); }
+  }
+  throw Object.assign(new Error("no book"), { code: "BOOK_MISSING" });
+};
 module.exports = { book: free, paidBook: b => get(paid(b)), ready };
