@@ -1,12 +1,13 @@
-/* Sends the Coachbooks in a paid order, one email for each book, because together they can be too big for one email. Called twice for most orders: by the thank-you page with { reference }, and by Paystack's webhook
-   with { event, data: { reference } }, so the book still goes out if the buyer closes the page.
-   Nothing in the request is trusted. The payment is looked up at Paystack every time, so a made-up request does nothing. */
+/* Sends the Coachbooks in a paid order, one email for each book, because together they can be too big for one email.
+   Yoco calls this address when a payment goes through (a webhook), and that call sends the books. Yoco calls again later if it gets an error.
+   The thank-you page also calls it, with { reference }, only to ask whether the books have gone out.
+   With Paystack, either call sends the books, and the payment is looked up at Paystack every time. */
 const { randomBytes } = require("crypto");
 const nodemailer = require("nodemailer");
 const { MAILBOX, transport } = require("./_mail");
 const { open } = require("./_list");
 const { paidBook } = require("./_book");
-const { pick, usd, mode, paystack, signed } = require("./_shop");
+const { pick, usd, mode, provider, paystack, signed, isReference } = require("./_shop");
 
 /* Every order leaves one small message in this folder of the info@ mailbox. It is the sales record, and it is how the
    website knows that a book has already gone out. */
@@ -87,10 +88,10 @@ const deliver = async order => {
     }
   } catch (e) {
     console.error("order: not sent", order.reference, e.code || e.name, e.responseCode || "");
-    /* The owner is told once. The claim is removed, so Paystack's next try can send the rest. */
+    /* The owner is told once. The claim is removed, so the next webhook call can send the rest. */
     await open(async box => {
       if (!mine.warned) {
-        await tell("ACTION NEEDED: a paid Coachbook order was not sent in full", `${details(order)}\nThe website will keep trying for up to three days. If "Order ${order.reference}" does not appear in the "${FOLDER}" folder, please check the payment in Paystack and email the missing books yourself. "Emailed" messages in that folder show which ones went out.`);
+        await tell("ACTION NEEDED: a paid Coachbook order was not sent in full", `${details(order)}\nThe website will keep trying for about a day. If "Order ${order.reference}" does not appear in the "${FOLDER}" folder, please check the payment in ${provider()} and email the missing books yourself. "Emailed" messages in that folder show which ones went out.`);
         await note(box, `Problem ${order.reference}`, details(order));
       }
     }).catch(() => {});
@@ -112,11 +113,58 @@ module.exports = async (req, res) => {
   }
   let b;
   try { b = req.body; } catch { b = null; }
-  const hook = Boolean(b && b.event), reference = String((hook ? b.data && b.data.reference : b && b.reference) || "");
-  /* Paystack also reports other events and payments. They are accepted and ignored, so that it doesn't send them again. */
-  if (hook && (b.event !== "charge.success" || !/^SFF-[0-9a-f]{24}$/.test(reference))) return res.status(200).json({ ok: true });
-  if (!/^SFF-[0-9a-f]{24}$/.test(reference)) return res.status(400).json({ ok: false, error: "invalid" });
+  b = b && typeof b === "object" ? b : {};
   if (mode() === "off") return res.status(503).json({ ok: false, error: "closed" });
+  return provider() === "Yoco" ? (b.type ? yocoPaid : yocoState)(req, res, b) : paystackOrder(req, res, b);
+};
+
+const answer = async (res, order, hook) => {
+  try {
+    const state = await deliver(order);
+    /* Not finished yet: a webhook gets an error, so that it is sent again later. */
+    return res.status(state === "busy" && hook ? 503 : 200).json({ ok: true, state: state === "busy" ? "sending" : "sent", books: order.books.map(x => x.name) });
+  } catch (e) {
+    return res.status(502).json({ ok: false, error: "not_sent" });
+  }
+};
+
+/* Yoco's call. It counts only if it came to our secret address, and the order in it must carry our own signature. */
+const yocoPaid = async (req, res, b) => {
+  if (!signed(req.query && req.query.from, "webhook")) return res.status(401).json({ ok: false, error: "unknown" });
+  const p = b.payload && typeof b.payload === "object" ? b.payload : {}, m = p.metadata && typeof p.metadata === "object" ? p.metadata : {};
+  const pretend = [p.mode, p.processingMode, b.mode].includes("test");
+  /* Yoco reports every payment on the account. Anything else is accepted and ignored, so that it isn't sent again. */
+  if (b.type !== "payment.succeeded" || pretend !== (mode() === "test")) return res.status(200).json({ ok: true });
+  const reference = String(m.reference || ""), books = pick(m.books) || [];
+  const ours = isReference(reference) && books.length > 0 && p.currency === "ZAR" && Number(p.amount) >= Number(m.amount) && signed(m.sign, reference, m.books, m.email, m.amount);
+  if (!ours) {
+    /* An online payment that is not one of our orders, or one that was changed. The owner is told and nothing is sent. */
+    console.error("order: payment does not match an order", String(p.id || ""));
+    if (m.checkoutId || m.reference) await tell("ACTION NEEDED: a Yoco payment did not match a Coachbook order", `The website sent no books for this payment.\n\nYoco payment: ${p.id || "Unknown"}\nAmount: ${p.currency || ""} ${(Number(p.amount) / 100).toFixed(2)}\nOrder number: ${reference || "None"}\n\nIf it was for Coachbooks, please look it up in Yoco and email the books yourself. If you took it another way, such as with a payment link, there is nothing to do.\n`).catch(() => {});
+    return res.status(200).json({ ok: true });
+  }
+  return answer(res, { reference, books, ours, email: String(m.email), amount: Number(p.amount), currency: p.currency, paid: p.createdDate || b.createdDate || "Unknown" }, true);
+};
+
+/* The thank-you page's question. The messages in the orders folder show how far the order is. */
+const yocoState = async (req, res, b) => {
+  const reference = String(b.reference || "");
+  if (!isReference(reference)) return res.status(404).json({ ok: false, error: "unknown" });
+  try {
+    const all = await open(async box => { await box.mailboxCreate(FOLDER); return notes(box, reference); });
+    const done = all.find(n => n.subject.startsWith("Order "));
+    return res.status(200).json(done ? { ok: true, state: "sent", books: done.subject.split(": ").slice(1).join(": ").split(", ") } : { ok: true, state: all.length ? "sending" : "waiting" });
+  } catch (e) {
+    console.error("order: folder not read", reference, e.code || e.name);
+    return res.status(502).json({ ok: false, error: "try_again" });
+  }
+};
+
+const paystackOrder = async (req, res, b) => {
+  const hook = Boolean(b.event), reference = String((hook ? b.data && b.data.reference : b.reference) || "");
+  /* Paystack also reports other events and payments. They are accepted and ignored, so that it doesn't send them again. */
+  if (hook && (b.event !== "charge.success" || !isReference(reference))) return res.status(200).json({ ok: true });
+  if (!isReference(reference)) return res.status(404).json({ ok: false, error: "unknown" });
 
   let p;
   try { p = await paystack(`/transaction/verify/${reference}`); } catch (e) {
@@ -131,12 +179,5 @@ module.exports = async (req, res) => {
   m = m && typeof m === "object" ? m : {};
   const books = pick(m.books) || [];
   const ours = books.length > 0 && p.currency === "ZAR" && Number(p.amount) >= Number(m.amount) && signed(m.sign, reference, m.books, m.email, m.amount);
-  const order = { reference, books, ours, email: String(ours ? m.email : p.customer && p.customer.email || "Unknown"), amount: Number(p.amount), currency: p.currency, paid: p.paid_at || "Unknown" };
-  try {
-    const state = await deliver(order);
-    /* Not finished yet: a webhook gets an error, so that Paystack checks again later. */
-    return res.status(state === "busy" && hook ? 503 : 200).json({ ok: true, state: state === "busy" ? "sending" : "sent", books: books.map(x => x.name) });
-  } catch (e) {
-    return res.status(502).json({ ok: false, error: "not_sent" });
-  }
+  return answer(res, { reference, books, ours, email: String(ours ? m.email : p.customer && p.customer.email || "Unknown"), amount: Number(p.amount), currency: p.currency, paid: p.paid_at || "Unknown" }, hook);
 };

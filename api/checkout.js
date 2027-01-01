@@ -1,11 +1,8 @@
-/* GET tells the page whether the shop is open and the price of one book in rand. POST starts one Paystack payment for the whole cart and returns its address.
-   The books go out from order.js, and only after Paystack confirms the payment. */
-const { randomBytes } = require("crypto");
+/* GET tells the page whether the shop is open and the price of one book in rand. POST starts one payment for the whole cart and returns its address.
+   The books go out from order.js, and only after Yoco confirms the payment. */
 const { MAILBOX, okEmail, line, tooMany, address } = require("./_mail");
 const { ready } = require("./_book");
-const { pick, mode, paystack, zar, sign } = require("./_shop");
-
-const SITE = "https://www.strategyforgefootball.com";
+const { pick, mode, zar, start } = require("./_shop");
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -31,16 +28,8 @@ module.exports = async (req, res) => {
     await ready(books);
     /* Checked only now, so that new books can be filed and checked before payments open. */
     if (mode() === "off") return res.status(503).json({ ok: false, error: "closed" });
-    const amount = await zar(books.length) * 100, reference = `SFF-${randomBytes(12).toString("hex")}`;
-    const d = await paystack("/transaction/initialize", {
-      email, amount: String(amount), currency: "ZAR", reference, callback_url: `${SITE}/thank-you`,
-      metadata: JSON.stringify({
-        books: slugs, email, amount, sign: sign(reference, slugs, email, amount), cancel_action: `${SITE}/#coachbooks`,
-        custom_fields: [{ display_name: "Coachbooks", variable_name: "coachbooks", value: books.map(x => x.name).join(", ") },
-          { display_name: "Agreed to terms, refund policy and immediate delivery", variable_name: "agreed", value: new Date().toISOString() }],
-      }),
-    });
-    return res.status(200).json({ ok: true, url: d.authorization_url });
+    const url = await start({ slugs, books, email, amount: await zar(books.length) * 100 });
+    return res.status(200).json({ ok: true, url });
   } catch (e) {
     console.error("checkout: failed", slugs, e.code || e.name);
     return res.status(502).json({ ok: false, error: "unavailable" });
