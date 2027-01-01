@@ -1,16 +1,19 @@
-/* The free book is kept as one message in the "SFF free book" folder of the info@ mailbox, never in this repository.
-   Only the files fingerprinted here are ever sent out, newest first. To change the book: add the new PDF's SHA-256 at the
-   top, and email the PDF to the info@ mailbox with the subject "SFF free book". The website files it by itself. */
+/* Every book is kept as a message in a private folder of the info@ mailbox, never in this repository.
+   Only files fingerprinted here or in _shop.js are ever sent out. To change a book: put the new PDF's SHA-256 in place of
+   the old one, and email the PDF to the info@ mailbox with the subject that its shelf expects. The website files it by itself.
+   Free book: folder "SFF free book", subject "SFF free book".
+   Paid books: folder "SFF paid books", subject "SFF paid book: " and the book's full name. */
 const { createHash } = require("crypto");
 const { simpleParser } = require("mailparser");
 const nodemailer = require("nodemailer");
 const { MAILBOX } = require("./_mail");
 const { open } = require("./_list");
 
-const FOLDER = "SFF free book";
-const BOOKS = [
-  "a5d27f3216dcd1fb145d89508eb6b9a38ba4c3ad7b1d36c5064d46e5e1a3def2", // The 3-4-3 Coachbook
-];
+const FREE = {
+  folder: "SFF free book", subject: "SFF free book", label: "Free book", file: "StrategyForge-The-3-4-3-Coachbook.pdf",
+  sha: "a5d27f3216dcd1fb145d89508eb6b9a38ba4c3ad7b1d36c5064d46e5e1a3def2",
+};
+const paid = b => ({ folder: "SFF paid books", subject: `SFF paid book: ${b.name}`, label: "Paid book", file: b.file, sha: b.sha });
 const print = pdf => createHash("sha256").update(pdf).digest("hex");
 
 /* Looks for one book in one folder, and returns the PDF only if it is exactly the expected file. */
@@ -25,31 +28,46 @@ const find = async (box, folder, subject, sha) => {
     return null;
   } finally { lock.release(); }
 };
-const store = async (box, pdf) => {
+const store = async (box, b, pdf) => {
   const { message } = await nodemailer.createTransport({ streamTransport: true, buffer: true }).sendMail({
-    from: MAILBOX, to: MAILBOX, subject: `Free book ${print(pdf)}`,
-    text: "The website attaches this PDF to its free pack emails. Please keep this message in this folder.\n",
-    attachments: [{ filename: "StrategyForge-The-3-4-3-Coachbook.pdf", content: pdf, contentType: "application/pdf" }],
+    from: MAILBOX, to: MAILBOX, subject: `${b.label} ${b.sha}`,
+    text: `The website attaches this PDF, ${b.file}, to its emails. Please keep this message in this folder.\n`,
+    attachments: [{ filename: b.file, content: pdf, contentType: "application/pdf" }],
   });
-  if (!await box.append(FOLDER, message, ["\\Seen"])) throw new Error("append");
+  if (!await box.append(b.folder, message, ["\\Seen"])) throw new Error("append");
 };
 
-const read = () => open(async box => {
-  await box.mailboxCreate(FOLDER);
-  for (const sha of BOOKS) {
-    const filed = await find(box, FOLDER, `Free book ${sha}`, sha);
-    if (filed) return filed;
-    const junk = (await box.list()).filter(f => f.specialUse === "\\Junk").map(f => f.path);
-    for (const folder of ["INBOX", ...junk]) {
-      const sent = await find(box, folder, "SFF free book", sha);
-      if (sent) { await store(box, sent); return sent; }
-    }
+const read = b => open(async box => {
+  await box.mailboxCreate(b.folder);
+  const filed = await find(box, b.folder, `${b.label} ${b.sha}`, b.sha);
+  if (filed) return filed;
+  const junk = (await box.list()).filter(f => f.specialUse === "\\Junk").map(f => f.path);
+  for (const folder of ["INBOX", ...junk]) {
+    const sent = await find(box, folder, b.subject, b.sha);
+    if (sent) { await store(box, b, sent); return sent; }
   }
   throw Object.assign(new Error("no book"), { code: "BOOK_MISSING" });
 });
 
 /* Kept in memory after the first read. Tries twice, and a failure is never remembered. */
-let kept;
-module.exports = {
-  book: () => kept ||= read().catch(read).catch(e => { kept = null; throw e; }),
+const kept = new Map();
+const get = b => {
+  if (!kept.has(b.sha)) kept.set(b.sha, read(b).catch(() => read(b)).catch(e => { kept.delete(b.sha); throw e; }));
+  return kept.get(b.sha);
 };
+/* Checks that every one of these paid books can be sent, without reading the ones that are already filed. */
+const ready = async books => {
+  const missing = await open(async box => {
+    const left = books.map(paid).filter(b => !kept.has(b.sha));
+    if (!left.length) return [];
+    await box.mailboxCreate(left[0].folder);
+    const lock = await box.getMailboxLock(left[0].folder, { readOnly: true });
+    try {
+      const not = [];
+      for (const b of left) if (!(await box.search({ subject: `${b.label} ${b.sha}` }, { uid: true }) || []).length) not.push(b);
+      return not;
+    } finally { lock.release(); }
+  });
+  for (const b of missing) await get(b);
+};
+module.exports = { book: () => get(FREE), paidBook: b => get(paid(b)), ready };

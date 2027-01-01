@@ -19,11 +19,18 @@ const tooMany = ip => {
   return hits.length > MAX;
 };
 
+const transport = () => nodemailer.createTransport({
+  host: "mail.spacemail.com", port: 465, secure: true,
+  auth: { user: MAILBOX, pass: process.env.MAIL_PASSWORD },
+  connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 8000,
+});
+const address = req => String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+
 /* Wraps one form. read(body) returns null when the details are not valid, or else the emails to send:
    owner(delivered) is the email to the info@ mailbox, and visitor(), if given, makes the email that is sent to the person first.
    save, if given, stores the details while the visitor email is sent.
    A failed visitor email never loses the sign-up: the owner is still told, with delivered set to false. */
-module.exports = { MAILBOX, okEmail, line, handler: (form, read) => async (req, res) => {
+module.exports = { MAILBOX, okEmail, line, transport, tooMany, address, handler: (form, read) => async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -44,15 +51,11 @@ module.exports = { MAILBOX, okEmail, line, handler: (form, read) => async (req, 
     console.error(`${form}: MAIL_PASSWORD is not set`);
     return res.status(503).json({ ok: false, error: "not_configured" });
   }
-  if (tooMany(String(req.headers["x-forwarded-for"] || "").split(",")[0].trim()))
+  if (tooMany(address(req)))
     return res.status(429).json({ ok: false, error: "busy" });
 
   const failed = e => console.error(`${form}: send failed`, e.code || "", e.responseCode || "");
-  const post = nodemailer.createTransport({
-    host: "mail.spacemail.com", port: 465, secure: true,
-    auth: { user: MAILBOX, pass: process.env.MAIL_PASSWORD },
-    connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 8000,
-  });
+  const post = transport();
   const send = async () => {
     if (!mails.visitor) return false;
     try {
