@@ -1,19 +1,10 @@
-/* Free pack sign-up: emails The 3-4-3 Coachbook to the person, and their details to the info@ mailbox.
+/* Free pack sign-up: emails The 3-4-3 ebook to the person, and their details to the info@ mailbox.
    Each sign-up is also kept for the list, see _list.js. */
+const path = require("path");
 const { okEmail, line, handler } = require("./_mail");
 const { cell, save } = require("./_list");
 
-/* The ebook lives in Google Drive, not in this repository. It is fetched once and then kept in memory. */
-const EBOOK = "https://drive.usercontent.google.com/download?id=15gvAZyxXBeweSghMKD22b9wIgmzGnubc&export=download";
-let ebook;
-const getEbook = async () => {
-  if (ebook) return ebook;
-  const r = await fetch(EBOOK, { signal: AbortSignal.timeout(15000) });
-  const file = Buffer.from(await r.arrayBuffer());
-  /* Drive answers with a web page when the file is missing or no longer shared. Never email that. */
-  if (!r.ok || file.subarray(0, 5).toString() !== "%PDF-") throw Object.assign(new Error("ebook"), { code: "EBOOK_NOT_AVAILABLE", responseCode: r.status });
-  return ebook = file;
-};
+const EBOOK = path.join(__dirname, "_files", "StrategyForge-The-3-4-3.pdf");
 const okPhone = v => /^\+?[\d\s().-]+$/.test(v) && /^\d{7,15}$/.test(v.replace(/\D/g, ""));
 /* Anyone can type any name and address here, so only a plain name goes into the email we send out. */
 const plainName = v => /^[\p{L}\p{M}][\p{L}\p{M}' -]{0,29}$/u.test(v) ? v : "";
@@ -24,12 +15,12 @@ module.exports = handler("signup", b => {
   const first = plainName(name.split(" ")[0]);
 
   return {
-    visitor: async () => ({
+    visitor: {
       to: email,
-      subject: "Your free book: The 3-4-3 Coachbook",
+      subject: "Your free ebook: The 3-4-3",
       text: `${first ? `Hi ${first},` : "Hi,"}
 
-Thank you for signing up. Your free copy of The 3-4-3 Coachbook is attached to this email as a PDF.
+Thank you for signing up. Your free copy of The 3-4-3 is attached to this email as a PDF.
 
 Inside are 48 pages, 36 tactics boards and 20 training sessions, set out as four weeks of five. If you're preparing for your next match, go straight to the matchups on page 29 and the session finder on page 32.
 
@@ -37,8 +28,8 @@ You'll also get Forge Notes, our Friday email with one breakdown, one drill and 
 
 StrategyForge Football
 https://www.strategyforgefootball.com/`,
-      attachments: [{ filename: "StrategyForge-The-3-4-3-Coachbook.pdf", content: await getEbook(), contentType: "application/pdf" }],
-    }),
+      attachments: [{ filename: "StrategyForge-The-3-4-3.pdf", path: EBOOK, contentType: "application/pdf" }],
+    },
     save: () => save({ name, club, email, phone }),
     owner: delivered => ({
       replyTo: { name, address: email },
