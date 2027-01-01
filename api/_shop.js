@@ -7,17 +7,17 @@ const PRICE_CENTS = 899;
 const usd = count => (PRICE_CENTS * count / 100).toFixed(2);
 /* sha is the fingerprint of the exact PDF that is sent. See _book.js for how to replace a book. */
 const BOOKS = {
-  "4-3-3-coachbook": { name: "The 4-3-3 Coachbook", file: "StrategyForge-The-4-3-3-Coachbook.pdf", sha: "c17b2c7e31d0fe4f0911b4fddc6e27e9080d3086b0b7c7bdd7c0e0c74cc16c93" },
-  "4-2-3-1-coachbook": { name: "The 4-2-3-1 Coachbook", file: "StrategyForge-The-4-2-3-1-Coachbook.pdf", sha: "f1c37b87611a649edb22b1f7f1e94d4b933278b811f1edaaa0b57663498d21e4" },
-  "4-4-2-coachbook": { name: "The 4-4-2 Coachbook", file: "StrategyForge-The-4-4-2-Coachbook.pdf", sha: "d6d7052692ad5870f997e8177cddfe90a89f78522af237614d80fa617761f0ce" },
-  "4-2-2-2-coachbook": { name: "The 4-2-2-2 Coachbook", file: "StrategyForge-The-4-2-2-2-Coachbook.pdf", sha: "b0de51706fabd892c40d3febee71e40114dde23234823ba813c61d5f3e1936ca" },
-  "3-5-2-coachbook": { name: "The 3-5-2 Coachbook", file: "StrategyForge-The-3-5-2-Coachbook.pdf", sha: "3b006b18eec8dd6f8e9b4389834df76ec2675cb4e814797f33ac33acfea2f12b" },
-  "4-3-2-1-coachbook": { name: "The 4-3-2-1 Coachbook", file: "StrategyForge-The-4-3-2-1-Coachbook.pdf", sha: "0bfad9491184bd4197399429ba62a589a0c1fd4bee681a528006819889da621b" },
+  "1-4-3-3-coachbook": { name: "The 1-4-3-3 Coachbook", file: "StrategyForge-The-1-4-3-3-Coachbook.pdf", sha: "d84690d58a680511f74c91857e2a0ad1715848ce024fb216cb5788a3309d4853" },
+  "1-4-2-3-1-coachbook": { name: "The 1-4-2-3-1 Coachbook", file: "StrategyForge-The-1-4-2-3-1-Coachbook.pdf", sha: "e8b904c883ff8ef4134a75e2b5fd8d19c4b9b0d418ebc929c1b8d739b113f1b9" },
+  "1-4-4-2-coachbook": { name: "The 1-4-4-2 Coachbook", file: "StrategyForge-The-1-4-4-2-Coachbook.pdf", sha: "69e14fc96da701efd59778aef55b4b606ab9ba5367c01eaa1b7262a0d741e858" },
+  "1-4-2-2-2-coachbook": { name: "The 1-4-2-2-2 Coachbook", file: "StrategyForge-The-1-4-2-2-2-Coachbook.pdf", sha: "0d3e5b141660c69ddfec1e612d9c921b1d9c97f04723688dbead8fd4012df180" },
+  "1-3-5-2-coachbook": { name: "The 1-3-5-2 Coachbook", file: "StrategyForge-The-1-3-5-2-Coachbook.pdf", sha: "5d56aa90cf38713a2cd390fe8272618ddb351beea527554b499175984e557555" },
+  "1-4-3-2-1-coachbook": { name: "The 1-4-3-2-1 Coachbook", file: "StrategyForge-The-1-4-3-2-1-Coachbook.pdf", sha: "d8dda608ed6483a3585662159b7bb8b889b1365f39031bd41c4da8eaec669ac2" },
   "set-piece-coachbook": { name: "The Set-Piece Coachbook", file: "StrategyForge-The-Set-Piece-Coachbook.pdf", sha: "47c4652ba04dcb589534390ba3d51bde64646412d0d1a8b0fcffbbb1d4cbfaf1" },
-  "tactical-periodisation-coachbook": { name: "Tactical Periodisation Coachbook", file: "StrategyForge-Tactical-Periodisation-Coachbook.pdf", sha: "e1a1af32ecfca7fb118e5ebbaf5aa96410d7b809a788769f55a2c2f635faa9e7" },
-  "modern-trends-in-build-up-coachbook": { name: "Modern Trends in Build-Up Coachbook", file: "StrategyForge-Modern-Trends-in-Build-Up-Coachbook.pdf", sha: "f6b41c2d5ac523684b43452c12a6bcaeec6ac42a6004165d9490224b788b13a4" },
-  "1-3-1-3-3-coachbook": { name: "The 1-3-1-3-3 Coachbook", file: "StrategyForge-The-1-3-1-3-3-Coachbook.pdf", sha: "3308842b2e09404cfda90c42df58301768c2dd548a71ac8a711513b770295150" },
-  "positional-play-coachbook": { name: "The Positional Play Coachbook", file: "StrategyForge-The-Positional-Play-Coachbook.pdf", sha: "5f41266563d69d92aa2715bab6943604181b4e0069af932c0605d124333c809b" },
+  "tactical-periodisation-coachbook": { name: "Tactical Periodisation Coachbook", file: "StrategyForge-Tactical-Periodisation-Coachbook.pdf", sha: "0feeeccbde9a37641bd42987b5b4b3c8e0b802e66381d19891b44107d0ffddb9" },
+  "modern-trends-in-build-up-coachbook": { name: "Modern Trends in Build-Up Coachbook", file: "StrategyForge-Modern-Trends-in-Build-Up-Coachbook.pdf", sha: "cc8ba03796d41bbcc6c84e4e58b673296261ccf881457d7582c937cae6d4a1af" },
+  "1-3-1-3-3-coachbook": { name: "The 1-3-1-3-3 Coachbook", file: "StrategyForge-The-1-3-1-3-3-Coachbook.pdf", sha: "18dfa7dd49e260d0002684d107a6bb0f4bb21e03928f93875df98bd54b18125e" },
+  "positional-play-coachbook": { name: "The Positional Play Coachbook", file: "StrategyForge-The-Positional-Play-Coachbook.pdf", sha: "b3ed0c697a3c3b9328ecb45fa7a5f5bbecac12d675ae223769e15cb72ffa0e63" },
 };
 
 const key = () => String(process.env.PAYSTACK_SECRET_KEY || "").trim();
