@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600&family=Cinzel:wght@700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE  the analyst at the workbench: clear, evidence-led, for any coach, anywhere
-   IDEA   a sheet from the forge's workshop: blueprint grid, tactics boards, plan labels
+   IDEA   a sheet from the forge: blueprint grid, tactics boards, plan labels
    PICTURE an animated pressing trap on a 105 x 68 m board, the six-second press
    COLOUR and TYPE  brand kit v1: Anvil ground, Chalk text, one Ember detail, Molten gold; Archivo Black / IBM Plex
    LAYOUT  full-bleed anvil bands, content to 1240px, stacks to one column under 600px */
@@ -395,7 +395,7 @@ body .count .when{background:none;border:0;box-shadow:none}
         <div>
           <h3>Work on it with us</h3>
           <p class="lead muted">For club coaches, schools and academies who want a second pair of eyes on their game model, their team or their next opponent.</p>
-          <div class="offer"><p><b>Launch offer:</b> three 1-on-1 slots at $19 in launch week. Partner schools get first call on team workshops.</p></div>
+          <div class="offer"><p><b>Launch offer:</b> three 1-on-1 slots at $19 in launch week.</p></div>
           <a class="btn" href="#contact" style="margin-top:22px" data-topic="coaching">Book a call</a>
         </div>
         <div class="rows" id="coachRows"></div>
@@ -417,7 +417,7 @@ body .count .when{background:none;border:0;box-shadow:none}
     <div class="who">
       <div><span>U9 to U19</span><h3>Grassroots and school coaches</h3><p>Ready session plans and a simple game model. Start with the free pack and the templates.</p></div>
       <div><span>Sunday league to semi-pro</span><h3>Amateur and semi-pro coaches</h3><p>Opposition analysis and match plans. Coachbooks and custom reports.</p></div>
-      <div><span>Schools and academies</span><h3>One approach, every team</h3><p>Workshops for your coaching staff and a shared way of planning.</p></div>
+      <div><span>Schools and academies</span><h3>One approach, every team</h3><p>A shared way of planning, with a licence for your whole coaching staff.</p></div>
       <div><span>Local leagues to the Champions League</span><h3>Fans and aspiring analysts</h3><p>Understand why games are won. Coachbooks and weekly breakdowns.</p></div>
     </div>
   </div>
@@ -561,7 +561,7 @@ details p{color:#D9D5CC;margin:0 0 18px}
     <div>
       <span class="plan">Work with us</span>
       <h2>Talk to the forge.</h2>
-      <p class="lead muted">Coaching, workshops, a school or club licence, or a partnership. We welcome schools, clubs, academies, football associations, kit and equipment brands, and media.</p>
+      <p class="lead muted">Coaching, an opposition report, a school or club licence, or a partnership. We welcome schools, clubs, academies, football associations, kit and equipment brands, and media.</p>
       <ul class="direct">
         <li><b>Email</b><span>info@strategyforgefootball.com</span></li>
         <li><b>Instagram</b><a href="https://instagram.com/strategyforgefootball">@strategyforgefootball</a></li>
@@ -572,7 +572,7 @@ details p{color:#D9D5CC;margin:0 0 18px}
     </div>
     <form class="form" id="enquiry" novalidate>
       <div class="two"><div class="f"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div><div class="f"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required></div></div>
-      <div class="f"><label for="c-topic">What's it about?</label><select id="c-topic"><option value="coaching">1-on-1 coaching call</option><option value="report">Custom opposition report</option><option value="workshop">Team or school workshop</option><option value="licence">School or club licence</option><option value="partner">Partnership or sponsorship</option><option value="other">Something else</option></select></div>
+      <div class="f"><label for="c-topic">What's it about?</label><select id="c-topic"><option value="coaching">1-on-1 coaching call</option><option value="report">Custom opposition report</option><option value="licence">School or club licence</option><option value="partner">Partnership or sponsorship</option><option value="other">Something else</option></select></div>
       <div class="f"><label for="c-org">Club, school or organisation</label><input id="c-org" autocomplete="organization"></div>
       <div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="5" maxlength="5000" required></textarea></div>
       <div hidden><label for="c-website">Leave this empty</label><input id="c-website" tabindex="-1" autocomplete="off"></div>
@@ -598,7 +598,7 @@ details p{color:#D9D5CC;margin:0 0 18px}
       <p class="muted" style="font-size:15px">Tactical coachbooks, coaching templates and analysis for any coach, anywhere. #StrategyForge #ForgeThePlan</p>
     </div>
     <div><h4>Shop</h4><ul><li><a href="#coachbooks">Forge Coachbooks</a></li><li><a href="#templates">Forge Templates</a></li><li><a href="#free">Free starter pack</a></li></ul></div>
-    <div><h4>Coaching</h4><ul><li><a href="#coaching">1-on-1 calls</a></li><li><a href="#coaching">Opposition reports</a></li><li><a href="#coaching">Workshops</a></li><li><a href="#contact">Club licences</a></li></ul></div>
+    <div><h4>Coaching</h4><ul><li><a href="#coaching">1-on-1 calls</a></li><li><a href="#coaching">Opposition reports</a></li><li><a href="#contact">Club licences</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="#tools-and-partners">Tools and Partners</a></li><li><a href="/blog">Blog</a></li><li><a href="#contact">Partnerships</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
   <div class="legal"><span>© 2026 StrategyForge Football. All rights reserved.</span><span>Prices in US dollars (USD).</span></div>
@@ -631,8 +631,7 @@ $("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebook
 
 const coach=[
  {n:"1-on-1 video call",d:"60 minutes on your game model, your sessions or your analysis.",p:"$25"},
- {n:"Custom opposition report",d:"Send footage of a named opponent and get their patterns, threats and a plan to beat them. From February.",p:"$167"},
- {n:"Team or school workshop",d:"On-site or online, with your whole coaching staff.",p:"$140 – $220"}
+ {n:"Custom opposition report",d:"Send footage of a named opponent and get their patterns, threats and a plan to beat them. From February.",p:"$167"}
 ];
 $("#coachRows").innerHTML=coach.map(c=>`<div class="row"><h3>${c.n}</h3><span class="amt">${c.p}</span><p>${c.d}</p></div>`).join("");
 

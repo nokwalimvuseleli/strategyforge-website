@@ -4,7 +4,6 @@ const { okEmail, line, handler } = require("./_mail");
 const TOPICS = {
   coaching: "1-on-1 coaching call",
   report: "Custom opposition report",
-  workshop: "Team or school workshop",
   licence: "School or club licence",
   partner: "Partnership or sponsorship",
   other: "Something else",
