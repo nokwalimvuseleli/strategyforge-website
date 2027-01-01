@@ -55,4 +55,19 @@ const get = b => {
   if (!kept.has(b.sha)) kept.set(b.sha, read(b).catch(() => read(b)).catch(e => { kept.delete(b.sha); throw e; }));
   return kept.get(b.sha);
 };
-module.exports = { book: () => get(FREE), paidBook: b => get(paid(b)) };
+/* Checks that every one of these paid books can be sent, without reading the ones that are already filed. */
+const ready = async books => {
+  const missing = await open(async box => {
+    const left = books.map(paid).filter(b => !kept.has(b.sha));
+    if (!left.length) return [];
+    await box.mailboxCreate(left[0].folder);
+    const lock = await box.getMailboxLock(left[0].folder, { readOnly: true });
+    try {
+      const not = [];
+      for (const b of left) if (!(await box.search({ subject: `${b.label} ${b.sha}` }, { uid: true }) || []).length) not.push(b);
+      return not;
+    } finally { lock.release(); }
+  });
+  for (const b of missing) await get(b);
+};
+module.exports = { book: () => get(FREE), paidBook: b => get(paid(b)), ready };

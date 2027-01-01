@@ -133,6 +133,7 @@ body .count .when{background:none;border:0;box-shadow:none}
 <header class="top">
   <nav class="nav" aria-label="Main">
     <a class="brand" href="#top" aria-label="StrategyForge Football home"><img src="assets/crest-sm.png" alt="" width="34" height="42"><span class="word">STRATEGY<b>FORGE</b><small>FOOTBALL</small></span></a>
+    <button class="cart-btn" id="cart" type="button">Cart <b id="cart-n" hidden></b></button>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
     <ul class="links" id="links">
       <li><a href="#coachbooks">Coachbooks</a></li><li><a href="#templates">Templates</a></li><li><a href="#coaching">Coaching</a></li><li><a href="#blog">Blog</a></li><li><a href="#tools-and-partners">Tools and Partners</a></li><li><a href="#contact">Contact</a></li>
@@ -224,10 +225,16 @@ body .count .when{background:none;border:0;box-shadow:none}
 .cards.books{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px}
 .books .card{padding:14px}.books img{width:100%;border-radius:6px;margin-bottom:14px}.books h3{font-size:18px}.books .foot{font-size:13px}
 @media(max-width:900px){.cards.books{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.cards.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.books .card{padding:10px}.books h3{font-size:16px}}
-.books .buy[hidden]{display:none}.books .buy{width:100%;margin-top:14px;padding:0 10px}
-.shop{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:28px;border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--chalk);box-shadow:0 30px 80px #000}
-.shop::backdrop{background:rgba(9,10,13,.75)}.shop h3{margin-bottom:6px}.shop label{display:block;font:600 15px var(--sub);margin:18px 0 6px}
-.shop .price{font:400 26px var(--h);margin:0 0 12px}.shop .small{font-size:15px;color:#D9D5CC;margin:0}.shop .acts{display:grid;gap:10px;margin-top:18px}
+.books .buy{width:100%;margin-top:14px;padding:0 10px}
+.cart-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;flex:none;border:1px solid var(--line);border-radius:6px;background:none;color:var(--chalk);font:600 15px var(--sub);cursor:pointer}.cart-btn:hover{border-color:var(--molten)}
+.cart-btn b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--molten);color:#15171C;font:600 13px/1 var(--m)}.cart-btn b[hidden]{display:none}
+@media(min-width:1151px){.cart-btn{order:1}.nav .btn{order:2}}@media(max-width:1150px){.cart-btn{margin-left:auto}.nav .menu{margin-left:0}}@media(min-width:1151px){.nav{gap:14px}.nav .links{gap:0;flex-wrap:nowrap}.nav .links a{padding:10px 9px;white-space:nowrap}}@media(max-width:600px){.nav{gap:8px}.cart-btn,.nav .menu{padding:0 10px}.nav .brand{gap:7px}.nav .word{font-size:15px}.nav .word small{font-size:9px}}@media(max-width:350px){.nav .word{display:none}}
+.shop{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:clamp(18px,4vw,28px);border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--chalk);box-shadow:0 30px 80px #000}
+.shop::backdrop{background:rgba(9,10,13,.75)}.shop h3{font:400 26px/1.1 var(--h);text-transform:uppercase;margin:0 0 14px}.shop label{display:block;font:600 15px var(--sub);margin:18px 0 6px}
+.shop ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.shop li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font:600 16px/1.25 var(--sub)}.shop li img{border-radius:4px}
+.shop li button{display:block;min-height:32px;padding:0;border:0;background:none;color:var(--steel);font:14px var(--b);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.shop li button:hover{color:var(--chalk)}
+.shop .total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 10px;max-width:none;font:600 17px var(--sub)}.shop .total b{font:400 26px var(--h)}
+.shop .small{font-size:15px;color:#D9D5CC;margin:0}.shop .acts{display:grid;gap:10px;margin-top:14px}.shop .btn:disabled{filter:grayscale(1) brightness(.75);cursor:not-allowed;transform:none}.shop [hidden]{display:none}
 </style>
 <section class="band grid-bg" id="coachbooks">
   <span id="playbooks"></span><!-- keeps old #playbooks links working -->
@@ -238,15 +245,19 @@ body .count .when{background:none;border:0;box-shadow:none}
     <div class="cards books" id="books"></div>
     <a class="btn" href="#contact" data-topic="other">Ask about an ebook</a>
   </div>
-  <dialog class="shop" id="shop" aria-labelledby="b-name">
+  <dialog class="shop" id="shop" aria-labelledby="b-title">
     <form id="buy" novalidate>
-      <h3 id="b-name"></h3>
-      <p class="price">$8.99</p>
-      <p class="small" id="b-note"></p>
-      <label for="b-email">Where should we send the book?</label>
-      <input id="b-email" name="email" type="email" autocomplete="email" placeholder="you@club.com" required>
-      <p class="msg" id="b-msg" role="status"></p>
-      <div class="acts"><button class="btn" type="submit">Continue to payment</button><button class="btn ghost" type="button" id="b-close">Cancel</button></div>
+      <h3 id="b-title">Your cart</h3>
+      <ul id="b-list"></ul>
+      <p class="small" id="b-empty">Your cart is empty. Add a Coachbook to get started.</p>
+      <div id="b-pay">
+        <p class="total"><span id="b-count"></span><b id="b-total"></b></p>
+        <p class="small" id="b-note"></p>
+        <div id="b-who"><label for="b-email">Where should we send your books?</label>
+        <input id="b-email" name="email" type="email" autocomplete="email" placeholder="you@club.com" required></div>
+        <p class="msg" id="b-msg" role="status"></p>
+      </div>
+      <div class="acts"><button class="btn" type="submit" id="b-go">Pay with Paystack</button><button class="btn ghost" type="button" id="b-close">Keep browsing</button></div>
     </form>
   </dialog>
 </section>
@@ -627,6 +638,7 @@ const files=[
 ];
 $("#files").innerHTML=files.map(t=>`<article class="card"><img src="assets/templates/${t.f}.jpg" alt="${t.a}" width="960" height="540" loading="lazy"><h3>${t.n}</h3><p>${t.d}</p><div class="foot"><span class="soon">${t.k}</span><span>${t.g}</span></div></article>`).join("");
 
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const books=[
  {n:"The 4-3-3 Coachbook",f:"4-3-3-coachbook",g:24,s:3},
  {n:"The 4-2-3-1 Coachbook",f:"4-2-3-1-coachbook",g:48,s:20},
@@ -640,26 +652,36 @@ const books=[
  {n:"The 1-3-1-3-3 Coachbook",f:"1-3-1-3-3-coachbook",g:78,s:20},
  {n:"The Positional Play Coachbook",f:"positional-play-coachbook",g:55,s:10}
 ];
-$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n.replace(/\w+(-\w+)+/,"<span style='white-space:nowrap'>$&</span>")}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$8.99</b></div><button class="btn buy" type="button" data-book="${b.f}" aria-label="Buy ${b.n}" hidden>Buy</button></article>`).join("");
+$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n.replace(/\w+(-\w+)+/,"<span style='white-space:nowrap'>$&</span>")}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$8.99</b></div><button class="btn buy" type="button" data-book="${b.f}">Add to cart</button></article>`).join("");
 
-/* shop: the Buy buttons appear only when /api/checkout says payments are on. With a Paystack test key they show only at /?test */
+/* shop: the cart is kept on the visitor's device. Payment opens only when /api/checkout says that payments are on.
+   With a Paystack test key it opens only at /?test */
 {
-const shop=$("#shop"),msg=$("#b-msg"),go=$("#buy button");let book,zar;
-fetch("/api/checkout").then(r=>r.json()).then(d=>{
- if(d.mode!=="live"&&!(d.mode==="test"&&new URLSearchParams(location.search).has("test")))return;
- zar=d.zar;document.querySelectorAll("[data-book]").forEach(b=>{b.hidden=false})}).catch(()=>{});
-$("#books").addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;book=books.find(x=>x.f===b.dataset.book);
- $("#b-name").textContent=book.n;msg.textContent="";
- $("#b-note").textContent=`The checkout charges this in rand, about ZAR ${zar}. Your bank converts it to your own currency and may add a small fee. The book is emailed to you as a PDF right after you pay.`;
- shop.showModal()});
-$("#b-close").addEventListener("click",()=>shop.close());
-addEventListener("pageshow",()=>{go.disabled=false;msg.textContent=""});
-$("#buy").addEventListener("submit",async e=>{e.preventDefault();if(go.disabled)return;const email=$("#b-email").value.trim();
+const KEY="sff-cart",shop=$("#shop"),msg=$("#b-msg"),go=$("#b-go"),money=n=>"$"+(n*899/100).toFixed(2);let cart=[],zar=0,open=false,busy=false;
+const load=()=>{try{const c=JSON.parse(localStorage.getItem(KEY));cart=books.map(b=>b.f).filter(f=>Array.isArray(c)&&c.includes(f))}catch{cart=[]}};
+const draw=()=>{const n=cart.length;
+ $("#cart-n").hidden=!n;$("#cart-n").textContent=n;$("#cart").setAttribute("aria-label",`Cart, ${n} ${n===1?"book":"books"}`);
+ document.querySelectorAll("[data-book]").forEach(b=>{const t=books.find(x=>x.f===b.dataset.book),inn=cart.includes(t.f);b.textContent=inn?"View cart":"Add to cart";b.classList.toggle("ghost",inn);b.setAttribute("aria-label",inn?`View cart, ${t.n} is in it`:`Add to cart: ${t.n}`)});
+ $("#b-list").innerHTML=cart.map(f=>{const b=books.find(x=>x.f===f);return `<li><img src="assets/ebooks/${f}.jpg" alt="" width="44" height="62"><span>${b.n}<button type="button" data-remove="${f}" aria-label="Remove ${b.n}">Remove</button></span><span>$8.99</span></li>`}).join("");
+ $("#b-empty").hidden=n>0;$("#b-list").hidden=$("#b-pay").hidden=go.hidden=!n;
+ $("#b-count").textContent=`Total, ${n} ${n===1?"book":"books"}`;$("#b-total").textContent=money(n);
+ $("#b-who").hidden=!open;go.disabled=busy||!open;go.textContent=open?"Pay with Paystack":"Paystack checkout opens soon";
+ $("#b-note").textContent=open?`You pay by card on Paystack's secure checkout. It charges in rand, about ZAR ${zar*n}. Your bank converts it to your own currency and may add a small fee. Your books are emailed to you as PDFs right after you pay.`:"Card payments through Paystack aren't open yet. Your cart stays saved on this device until they are."};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch{}draw()};
+const show=()=>{msg.textContent="";draw();if(!shop.open)shop.showModal()};
+load();draw();
+fetch("/api/checkout").then(r=>r.json()).then(d=>{open=d.mode==="live"||d.mode==="test"&&new URLSearchParams(location.search).has("test");zar=d.zar;draw()}).catch(()=>{});
+$("#books").addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;if(cart.includes(b.dataset.book))return show();cart.push(b.dataset.book);save()});
+$("#b-list").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b||busy)return;cart=cart.filter(f=>f!==b.dataset.remove);save();$("#b-close").focus()});
+$("#cart").addEventListener("click",show);$("#b-close").addEventListener("click",()=>shop.close());
+addEventListener("pageshow",()=>{busy=false;msg.textContent="";load();draw()});
+addEventListener("storage",e=>{if(e.key===KEY&&!busy){load();draw()}});
+$("#buy").addEventListener("submit",async e=>{e.preventDefault();if(busy||!open||!cart.length)return;const email=$("#b-email").value.trim();
  if(!okEmail(email)){msg.textContent="Please enter a valid email address.";return}
- go.disabled=true;msg.textContent="Opening the secure checkout...";let d={};
- try{d=await(await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({book:book.f,email})})).json()}catch{}
+ busy=true;draw();msg.textContent="Opening the secure checkout...";let d={};
+ try{d=await(await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({books:cart,email})})).json()}catch{}
  if(d.ok===true&&/^https:\/\/checkout\.paystack\.com\//.test(d.url)){try{sessionStorage.setItem("sff-email",email)}catch{}location.href=d.url;return}
- go.disabled=false;
+ busy=false;draw();
  msg.textContent=d.error==="busy"?"Too many tries. Please wait ten minutes and try again.":d.error==="invalid"?"Please check the email address.":"Sorry, the checkout didn't open, and you haven't been charged. Please try again, or email info@strategyforgefootball.com."});
 }
 
@@ -685,7 +707,6 @@ links.addEventListener("click",e=>{if(e.target.tagName==="A"){links.classList.re
 document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",()=>{$("#c-topic").value=a.dataset.topic}));
 
 /* forms: the contact form emails info@ through /api/contact; the free pack sign-up goes through /api/signup, which also emails the ebook */
-const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const okPhone=v=>/^\+?[\d\s().-]+$/.test(v)&&/^\d{7,15}$/.test(v.replace(/\D/g,""));
 $("#signup").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#s-msg");if(btn.disabled)return;
  const name=$("#s-name").value.trim(),club=$("#s-club").value.trim(),email=$("#s-email").value.trim(),phone=$("#s-phone").value.trim();

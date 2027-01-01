@@ -3,7 +3,8 @@
    With a test key, only the info@ mailbox can order, so nobody can get a book with a pretend card. */
 const { createHmac, timingSafeEqual } = require("crypto");
 
-const PRICE_USD = 8.99;
+const PRICE_CENTS = 899;
+const usd = count => (PRICE_CENTS * count / 100).toFixed(2);
 /* sha is the fingerprint of the exact PDF that is sent. See _book.js for how to replace a book. */
 const BOOKS = {
   "4-3-3-coachbook": { name: "The 4-3-3 Coachbook", file: "StrategyForge-The-4-3-3-Coachbook.pdf", sha: "c17b2c7e31d0fe4f0911b4fddc6e27e9080d3086b0b7c7bdd7c0e0c74cc16c93" },
@@ -36,7 +37,7 @@ const paystack = async (path, body) => {
 /* Paystack charges in rand, so the dollar price is converted at the day's rate and rounded to a whole rand.
    If the rate can't be fetched or looks wrong, the last good one is used. */
 let rate = { value: 18.03, until: 0 };
-const zar = async () => {
+const zar = async count => {
   if (Date.now() > rate.until) {
     let value = rate.value;
     try {
@@ -46,7 +47,7 @@ const zar = async () => {
     } catch (e) { console.error("shop: no exchange rate", e.name); }
     rate = { value, until: Date.now() + 60 * 60 * 1000 };
   }
-  return Math.round(PRICE_USD * rate.value);
+  return Math.round(usd(count) * rate.value);
 };
 
 /* Travels with each payment, so a payment that this website did not start can never claim a book. */
@@ -56,4 +57,10 @@ const signed = (given, ...parts) => {
   return a.length === b.length && timingSafeEqual(a, b);
 };
 
-module.exports = { BOOKS, PRICE_USD, mode, paystack, zar, sign, signed };
+/* Turns "a,b" or ["a","b"] into books. Returns null if any is unknown, repeated or missing. */
+const pick = slugs => {
+  const list = Array.isArray(slugs) ? slugs.map(String) : String(slugs || "").split(",");
+  return list.length && new Set(list).size === list.length && list.every(s => Object.hasOwn(BOOKS, s)) ? list.map(s => BOOKS[s]) : null;
+};
+
+module.exports = { BOOKS, pick, usd, mode, paystack, zar, sign, signed };
