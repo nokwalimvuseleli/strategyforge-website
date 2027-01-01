@@ -118,7 +118,6 @@ body .toggle button{position:relative;transition:color .25s}body .toggle button[
 .pop{animation:pop .45s var(--ease)}@keyframes pop{from{opacity:.1;transform:translateY(-10px)}}
 .big{display:inline-block}
 body .flow div{position:relative}.flow div::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--molten));transform-origin:left;transition:transform .8s var(--ease) calc(var(--d,0s) + .2s)}
-.vol{perspective:1100px}body .cover{transform:rotate(-2deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease);box-shadow:0 34px 70px -24px #000,0 0 70px -18px rgba(255,91,31,.45),0 0 0 1px var(--edge)}
 @media(prefers-reduced-transparency:reduce){html body .wrap :is(.board,.card,.plan-box,.form,.pillars,.offer,details,.count div,.who div,.vals div){background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.top::before{background:var(--anvil);-webkit-backdrop-filter:none;backdrop-filter:none}}
 body .count .when{background:none;border:0;box-shadow:none}
 </style>
@@ -172,9 +171,9 @@ body .count .when{background:none;border:0;box-shadow:none}
       <p class="lead">StrategyForge Football turns real matches into plans, drills and templates you can use this week. Pro-club methods, explained so you can run them on Tuesday, wherever you coach.</p>
       <div class="count" id="count" aria-live="polite">
         <div><b data-u="d">--</b><span>days</span></div><div><b data-u="h">--</b><span>hours</span></div><div><b data-u="m">--</b><span>min</span></div>
-        <p class="when" id="when">until the free pack and Forge Playbook Vol. 1 go live.</p>
+        <p class="when" id="when">until launch day.</p>
       </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#free">Get the free starter pack</a><a class="btn ghost" href="#playbooks">See Playbook Vol. 1</a></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#free">Get the free starter pack</a><a class="btn ghost" href="#playbooks">See the playbooks</a></div>
     </div>
     <figure class="board" style="margin:0">
       <svg viewBox="0 0 1050 680" role="img" aria-labelledby="bt">
@@ -227,41 +226,17 @@ body .count .when{background:none;border:0;box-shadow:none}
 </section>
 
 <style>
-.vol{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
-.cover{border-radius:6px;box-shadow:0 30px 60px -24px #000,0 0 0 1px var(--line);transform:rotate(-2deg);max-width:min(380px,82%);margin:0 auto}
-.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 6px}
-.price b{font:400 44px/1 var(--h);color:var(--chalk);white-space:nowrap}.price s{color:var(--steel);font:600 20px var(--m)}
-.tag{display:inline-block;background:var(--ember);color:#15171C;font:600 14px var(--sub);padding:5px 10px;border-radius:4px}
 .ticks{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
 .ticks li{padding-left:28px;position:relative}.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border:solid var(--ember);border-width:0 0 3px 3px;transform:rotate(-45deg)}
-.series{margin-top:10px;font-size:15px;color:var(--steel)}
-@media(max-width:760px){.vol{grid-template-columns:minmax(0,1fr)}}
-.ebooks{margin-top:clamp(56px,8vw,104px)}
 .cards.books{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px}
 .books .card{padding:14px}.books img{width:100%;border-radius:6px;margin-bottom:14px}.books h3{font-size:18px}.books .foot{font-size:13px}
 @media(max-width:900px){.cards.books{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.cards.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.books .card{padding:10px}.books h3{font-size:16px}}
 </style>
 <section class="band grid-bg" id="playbooks">
-  <div class="wrap vol">
-    <img class="cover" src="assets/vol1-cover.jpg" alt="Cover of Forge Playbook Vol. 1: Pressing Playbook" width="640" height="960" loading="lazy">
-    <div>
-      <span class="plan">Forge Playbooks</span>
-      <h2>Vol. 1: Pressing</h2>
-      <p class="lead">How to win the ball back in six seconds. The system, the triggers, the drills and the session plans, drawn as tactics boards you can read on a phone.</p>
-      <ul class="ticks">
-        <li>A complete pressing system, from the first trigger to the regain</li>
-        <li>Drills with diagrams and coaching points for every step</li>
-        <li>Ready session plans you can run on Tuesday</li>
-        <li>WhatsApp-friendly PDF that works on a phone and a data budget</li>
-      </ul>
-      <div class="price"><b>$10.99</b><span class="tag">$8.49 in launch week, 12–18 Jan</span></div>
-      <p class="series">A new playbook every month after that: team systems, tactical reviews and positional guides. Vol. 2 covers build-up play.</p>
-      <a class="btn" href="#free">Tell me when it's live</a>
-    </div>
-  </div>
-  <div class="wrap ebooks" id="ebooks">
+  <div class="wrap" id="ebooks">
+    <span class="plan">Forge Playbooks</span>
     <h2>Ebooks, $9 each.</h2>
-    <p class="lead muted">Twelve StrategyForge Playbooks on formations, build-up, set pieces and training. Each one is a PDF with tactics boards and session plans.</p>
+    <p class="lead muted">Eleven StrategyForge Playbooks on formations, build-up, set pieces and training. Each one is a PDF with tactics boards and session plans.</p>
     <div class="cards books" id="books"></div>
     <a class="btn" href="#contact" data-topic="other">Ask about an ebook</a>
   </div>
@@ -280,7 +255,7 @@ body .count .when{background:none;border:0;box-shadow:none}
   <div class="wrap">
     <span class="plan">Forge Templates · from February 2027</span>
     <h2>Templates for the touchline.</h2>
-    <p class="lead muted">Print them, or edit them in Canva tonight. Each comes as a PDF and an editable Canva file. The first 100 buyers of Vol. 1 get the session planner free.</p>
+    <p class="lead muted">Print them, or edit them in Canva tonight. Each comes as a PDF and an editable Canva file.</p>
     <div class="cards" id="tpl"></div>
   </div>
 </section>
@@ -511,7 +486,6 @@ const books=[
  {n:"The 4-3-3 Blueprint",f:"4-3-3-blueprint",g:24,s:3},
  {n:"The 4-2-3-1",f:"4-2-3-1",g:48,s:20},
  {n:"The 4-4-2",f:"4-4-2",g:50,s:20},
- {n:"The 3-4-3",f:"3-4-3",g:48,s:20},
  {n:"The 4-2-2-2",f:"4-2-2-2",g:48,s:20},
  {n:"The 3-5-2",f:"3-5-2",g:50,s:20},
  {n:"The 4-3-2-1",f:"4-3-2-1",g:48,s:20},
@@ -535,7 +509,7 @@ const launch=new Date("2027-01-11T22:00:00Z");
 /* change a figure, and animate it only when it really changes */
 const put=(el,v)=>{v=String(v);if(el.textContent===v)return;el.textContent=v;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")};
 const tick=()=>{const ms=launch-Date.now();
- if(ms<=0){$("#count").innerHTML='<p class="when" style="max-width:none;color:var(--molten)">We\'re live. The free pack and Forge Playbook Vol. 1 are out now.</p>';return clearInterval(cd)}
+ if(ms<=0){$("#count").innerHTML='<p class="when" style="max-width:none;color:var(--molten)">We\'re live. Browse the playbooks below.</p>';return clearInterval(cd)}
  const m=Math.floor(ms/6e4);put($('[data-u=d]'),Math.floor(m/1440));put($('[data-u=h]'),String(Math.floor(m/60)%24).padStart(2,"0"));put($('[data-u=m]'),String(m%60).padStart(2,"0"))};
 const cd=setInterval(tick,15000);tick();
 
@@ -601,7 +575,7 @@ $("#play").addEventListener("click",play);
 frame(0);
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect()}});io.observe($(".board"));
 }
-/* motion: scroll reveals, pointer light, cover tilt, hero sparks, current section */
+/* motion: scroll reveals, pointer light, hero sparks, current section */
 {
 const all=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,mouse=matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -610,7 +584,7 @@ if(!calm&&"IntersectionObserver" in window){
  const rv=(el,i=0)=>{el.classList.add("rv");el.style.setProperty("--d",i*.08+"s");seen.observe(el)};
  all(".flow,.cards,.rows,.who,.vals,.week").forEach(g=>[...g.children].forEach((c,i)=>rv(c,i%4)));
  all(".faq details").forEach(c=>rv(c));
- all(".band:not(.hero) :is(.plan,h2,.lead,.ticks,.price,.pillars,.plan-box,.form,.offer,.direct),.cover,.foot-in").forEach(c=>rv(c));
+ all(".band:not(.hero) :is(.plan,h2,.lead,.ticks,.pillars,.plan-box,.form,.offer,.direct),.foot-in").forEach(c=>rv(c));
  const box=document.createElement("div");box.className="sparks";box.setAttribute("aria-hidden","true");
  box.innerHTML=Array.from({length:mouse?16:9},()=>{const r=Math.random;return `<i style="left:${(r()*100).toFixed(1)}%;--s:${(2+r()*3).toFixed(1)}px;--t:${(9+r()*9).toFixed(1)}s;--w:-${(r()*16).toFixed(1)}s;--x:${(r()*120-60).toFixed(0)}px"></i>`}).join("");
  const hero=document.querySelector(".hero");hero.prepend(box);
@@ -619,10 +593,6 @@ if(!calm&&"IntersectionObserver" in window){
 if(mouse){
  all(".card,.plan-box,.form,.who div,.vals div,.pillars>div").forEach(el=>{el.classList.add("sheen");
   el.addEventListener("pointermove",e=>{const b=el.getBoundingClientRect();el.style.setProperty("--mx",e.clientX-b.left+"px");el.style.setProperty("--my",e.clientY-b.top+"px")})});
- const cover=document.querySelector(".cover"),vol=document.querySelector(".vol");
- if(!calm){vol.addEventListener("pointermove",e=>{const b=cover.getBoundingClientRect(),c=(v,m)=>Math.max(-m,Math.min(m,v));
-   cover.style.setProperty("--ry",c((e.clientX-b.left-b.width/2)/b.width*14,10)+"deg");cover.style.setProperty("--rx",c((b.top+b.height/2-e.clientY)/b.height*12,8)+"deg")});
-  vol.addEventListener("pointerleave",()=>{cover.style.removeProperty("--rx");cover.style.removeProperty("--ry")})}
 }
 if("IntersectionObserver" in window){
  const nav=all("#links a"),spy=new IntersectionObserver(es=>es.forEach(e=>{const a=nav.find(a=>a.hash==="#"+e.target.id);if(!a)return;
