@@ -1,8 +1,7 @@
 /* Free pack sign-up: emails The 3-4-3 ebook to the person, and their details to the info@ mailbox.
-   Each sign-up is also added to the private list "Data base for SFF" in Google Drive. That needs one environment
-   variable, SIGNUP_LIST_URL (the address of the list's Apps Script). Anyone with that address can add
-   to the list, so never put it in this repository. Until it is set, sign-ups still arrive by email. */
+   Each sign-up is also kept for the list, see _list.js. */
 const { okEmail, line, handler } = require("./_mail");
+const { cell, save } = require("./_list");
 
 /* The ebook lives in Google Drive, not in this repository. It is fetched once and then kept in memory. */
 const EBOOK = "https://drive.usercontent.google.com/download?id=1WTDSWt9hyaHo-_wgtR-x2SaVC_Yei6uO&export=download";
@@ -18,24 +17,6 @@ const getEbook = async () => {
 const okPhone = v => /^\+?[\d\s().-]+$/.test(v) && /^\d{7,15}$/.test(v.replace(/\D/g, ""));
 /* Anyone can type any name and address here, so only a plain name goes into the email we send out. */
 const plainName = v => /^[\p{L}\p{M}][\p{L}\p{M}' -]{0,29}$/u.test(v) ? v : "";
-
-/* Spreadsheets run text that starts with one of these as a formula, so names and clubs never start with one. */
-const cell = (v, max) => line(v, max).replace(/^[\s=+\-@'"]+/, "");
-
-/* true: added to the list. false: failed. null: the list is not connected yet. Never throws, so the emails still go. */
-const addToList = async person => {
-  if (!process.env.SIGNUP_LIST_URL) return null;
-  try {
-    const r = await fetch(process.env.SIGNUP_LIST_URL, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(person), signal: AbortSignal.timeout(15000),
-    });
-    return (await r.json()).ok === true;
-  } catch (e) {
-    console.error("signup: list failed", e.name);
-    return false;
-  }
-};
 
 module.exports = handler("signup", b => {
   const name = cell(b.name, 100), club = cell(b.club, 100), email = line(b.email, 254), phone = line(b.phone, 40), role = line(b.role, 60);
@@ -58,11 +39,11 @@ StrategyForge Football
 https://www.strategyforgefootball.com/`,
       attachments: [{ filename: "StrategyForge-The-3-4-3.pdf", content: await getEbook(), contentType: "application/pdf" }],
     }),
-    save: () => addToList({ name, club, email, phone }),
-    owner: (delivered, saved) => ({
+    save: () => save({ name, club, email, phone }),
+    owner: delivered => ({
       replyTo: { name, address: email },
-      subject: `${!delivered ? "ACTION NEEDED, ebook not sent: free pack sign-up" : saved === false ? "ACTION NEEDED, not on the list: free pack sign-up" : "Free pack sign-up"}: ${name}`,
-      text: `Name: ${name}\nClub: ${club}\nEmail: ${email}\nCellphone: ${phone}\nCoaches: ${role || "Not given"}\nSigned up: ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC\nThe 3-4-3 ebook: ${delivered ? "emailed to them" : "NOT sent, please email it to them yourself"}\nData base for SFF: ${saved ? "added" : saved === false ? "NOT added, please type this person in yourself" : "not connected yet"}\n\n--\nSent from the free pack sign-up on strategyforgefootball.com. This person asked for The 3-4-3 and Forge Notes.`,
+      subject: `${!delivered ? "ACTION NEEDED, ebook not sent: free pack sign-up" : "Free pack sign-up"}: ${name}`,
+      text: `Name: ${name}\nClub: ${club}\nEmail: ${email}\nCellphone: ${phone}\nCoaches: ${role || "Not given"}\nSigned up: ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC\nThe 3-4-3 ebook: ${delivered ? "emailed to them" : "NOT sent, please email it to them yourself"}\n\n--\nSent from the free pack sign-up on strategyforgefootball.com. This person asked for The 3-4-3 and Forge Notes.`,
     }),
   };
 });
