@@ -1,5 +1,0 @@
-{
-  "functions": {
-    "api/signup.js": { "includeFiles": "api/_files/**" }
-  }
-}

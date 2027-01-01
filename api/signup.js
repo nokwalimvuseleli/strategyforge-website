@@ -2,10 +2,19 @@
    Each sign-up is also added to the private list "Data base for SFF" in Google Drive. That needs one environment
    variable, SIGNUP_LIST_URL (the address of the list's Apps Script). Anyone with that address can add
    to the list, so never put it in this repository. Until it is set, sign-ups still arrive by email. */
-const path = require("path");
 const { okEmail, line, handler } = require("./_mail");
 
-const EBOOK = path.join(__dirname, "_files", "StrategyForge-The-3-4-3.pdf");
+/* The ebook lives in Google Drive, not in this repository. It is fetched once and then kept in memory. */
+const EBOOK = "https://drive.usercontent.google.com/download?id=1WTDSWt9hyaHo-_wgtR-x2SaVC_Yei6uO&export=download";
+let ebook;
+const getEbook = async () => {
+  if (ebook) return ebook;
+  const r = await fetch(EBOOK, { signal: AbortSignal.timeout(15000) });
+  const file = Buffer.from(await r.arrayBuffer());
+  /* Drive answers with a web page when the file is missing or no longer shared. Never email that. */
+  if (!r.ok || file.subarray(0, 5).toString() !== "%PDF-") throw Object.assign(new Error("ebook"), { code: "EBOOK_NOT_AVAILABLE", responseCode: r.status });
+  return ebook = file;
+};
 const okPhone = v => /^\+?[\d\s().-]+$/.test(v) && /^\d{7,15}$/.test(v.replace(/\D/g, ""));
 /* Anyone can type any name and address here, so only a plain name goes into the email we send out. */
 const plainName = v => /^[\p{L}\p{M}][\p{L}\p{M}' -]{0,29}$/u.test(v) ? v : "";
@@ -34,7 +43,7 @@ module.exports = handler("signup", b => {
   const first = plainName(name.split(" ")[0]);
 
   return {
-    visitor: {
+    visitor: async () => ({
       to: email,
       subject: "Your free ebook: The 3-4-3",
       text: `${first ? `Hi ${first},` : "Hi,"}
@@ -47,8 +56,8 @@ You'll also get Forge Notes, our Friday email with one breakdown, one drill and 
 
 StrategyForge Football
 https://www.strategyforgefootball.com/`,
-      attachments: [{ filename: "StrategyForge-The-3-4-3.pdf", path: EBOOK, contentType: "application/pdf" }],
-    },
+      attachments: [{ filename: "StrategyForge-The-3-4-3.pdf", content: await getEbook(), contentType: "application/pdf" }],
+    }),
     save: () => addToList({ name, club, email, phone }),
     owner: (delivered, saved) => ({
       replyTo: { name, address: email },
