@@ -241,7 +241,7 @@ body .count .when{background:none;border:0;box-shadow:none}
   <span id="playbooks"></span><!-- keeps old #playbooks links working -->
   <div class="wrap" id="ebooks">
     <span class="plan">Forge Coachbooks</span>
-    <h2>Ebooks, $4.99 each.</h2>
+    <h2>Ebooks, $5.49 each.</h2>
     <p class="lead muted">Eleven StrategyForge Coachbooks on formations, build-up, set pieces and training. Each one is a PDF with tactics boards and session plans.</p>
     <div class="cards books" id="books"></div>
     <a class="btn" href="#contact" data-topic="other">Ask about an ebook</a>
@@ -570,7 +570,7 @@ details p{color:#D9D5CC;margin:0 0 18px}
     <details><summary>Can I share a coachbook with my whole club?</summary><p>Each purchase is licensed for one coach and their team. For a school or club library, contact us and we'll quote a licence.</p></details>
     <details><summary>Can I get a refund?</summary><p>Yes, if a book is missing, faulty or not as described. We'll send it again or give you your money back. Your books are emailed straight after you pay, so we don't refund a change of mind. Read the <a href="/refunds">refund policy</a>.</p></details>
     <details><summary>Do you use real club footage?</summary><p>Paid products use only our own diagrams and tactics-board recreations. No club badges, broadcast clips or player photos we don't own.</p></details>
-    <details><summary>Why US dollars?</summary><p>Because we're built for any coach, anywhere, and one currency keeps the price clear for everyone. Coachbooks are $4.99 each, small enough to buy from your own pocket without waiting for club approval.</p></details>
+    <details><summary>Why US dollars?</summary><p>Because we're built for any coach, anywhere, and one currency keeps the price clear for everyone. Coachbooks are $5.49 each, small enough to buy from your own pocket without waiting for club approval.</p></details>
   </div>
 </section>
 
@@ -657,17 +657,17 @@ const books=[
  {n:"The 1-3-1-3-3 Coachbook",f:"1-3-1-3-3-coachbook",g:78,s:20},
  {n:"The Positional Play Coachbook",f:"positional-play-coachbook",g:55,s:10}
 ];
-$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n.replace(/\w+(-\w+)+/,"<span style='white-space:nowrap'>$&</span>")}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$4.99</b></div><button class="btn buy" type="button" data-book="${b.f}">Add to cart</button></article>`).join("");
+$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n.replace(/\w+(-\w+)+/,"<span style='white-space:nowrap'>$&</span>")}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$5.49</b></div><button class="btn buy" type="button" data-book="${b.f}">Add to cart</button></article>`).join("");
 
 /* shop: the cart is kept on the visitor's device. Payment opens only when /api/checkout says that payments are on.
    With a Yoco test key it opens only at /?test */
 {
-const KEY="sff-cart",shop=$("#shop"),msg=$("#b-msg"),go=$("#b-go"),money=n=>"$"+(n*499/100).toFixed(2);let cart=[],zar=0,open=false,busy=false;
+const KEY="sff-cart",shop=$("#shop"),msg=$("#b-msg"),go=$("#b-go"),money=n=>"$"+(n*549/100).toFixed(2);let cart=[],zar=0,open=false,busy=false;
 const load=()=>{try{const c=JSON.parse(localStorage.getItem(KEY));cart=books.map(b=>b.f).filter(f=>Array.isArray(c)&&c.includes(f))}catch{cart=[]}};
 const draw=()=>{const n=cart.length;
  $("#cart-n").hidden=!n;$("#cart-n").textContent=n;$("#cart").setAttribute("aria-label",`Cart, ${n} ${n===1?"book":"books"}`);
  document.querySelectorAll("[data-book]").forEach(b=>{const t=books.find(x=>x.f===b.dataset.book),inn=cart.includes(t.f);b.textContent=inn?"View cart":"Add to cart";b.classList.toggle("ghost",inn);b.setAttribute("aria-label",inn?`View cart, ${t.n} is in it`:`Add to cart: ${t.n}`)});
- $("#b-list").innerHTML=cart.map(f=>{const b=books.find(x=>x.f===f);return `<li><img src="assets/ebooks/${f}.jpg" alt="" width="44" height="62"><span>${b.n}<button type="button" data-remove="${f}" aria-label="Remove ${b.n}">Remove</button></span><span>$4.99</span></li>`}).join("");
+ $("#b-list").innerHTML=cart.map(f=>{const b=books.find(x=>x.f===f);return `<li><img src="assets/ebooks/${f}.jpg" alt="" width="44" height="62"><span>${b.n}<button type="button" data-remove="${f}" aria-label="Remove ${b.n}">Remove</button></span><span>$5.49</span></li>`}).join("");
  $("#b-empty").hidden=n>0;$("#b-list").hidden=$("#b-pay").hidden=go.hidden=!n;
  $("#b-count").textContent=`Total, ${n} ${n===1?"book":"books"}`;$("#b-total").textContent=money(n);
  $("#b-who").hidden=!open;go.disabled=busy||!open;go.textContent=open?"Pay with Yoco":"Yoco checkout opens soon";
