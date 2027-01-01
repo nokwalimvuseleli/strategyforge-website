@@ -245,7 +245,6 @@ body .count .when{background:none;border:0;box-shadow:none}
 .soon{color:var(--molten)}
 .cards.files{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:28px}.files .card{grid-column:span 2;padding:16px}.files .card:nth-child(-n+2){grid-column:span 3}
 .files img{width:100%;border-radius:6px;margin-bottom:16px}
-.more{margin:clamp(48px,6vw,72px) 0 0}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.files .card.card{grid-column:span 3}.files .card.card:last-child{grid-column:1/-1}}@media(max-width:600px){.files .card.card{grid-column:1/-1}}
 </style>
@@ -256,9 +255,6 @@ body .count .when{background:none;border:0;box-shadow:none}
     <p class="lead muted">Five editable PowerPoint templates for planning your training, scouting the opponent and reviewing the match. Type over the prompts and drag the players into place.</p>
     <div class="cards files" id="files"></div>
     <a class="btn" href="#contact" data-topic="other">Ask about a template</a>
-    <h3 class="more">More templates, from February 2027</h3>
-    <p class="muted">Print them, or edit them in Canva. Each comes as a PDF and an editable Canva file.</p>
-    <div class="cards" id="tpl"></div>
   </div>
 </section>
 
@@ -391,9 +387,11 @@ body .count .when{background:none;border:0;box-shadow:none}
           <tr><td class="day">Game model</td><th scope="row"><a href="#ebooks">Tactical Periodisation Coachbook</a></th><td>How to write your game model on one page, plus a week planner and 100 sessions</td></tr>
           <tr><td class="day">Game model</td><th scope="row"><a href="#ebooks">Formation Coachbooks</a></th><td>Tactics boards and sessions for the shape you choose, from the 4-3-3 to the 3-5-2</td></tr>
           <tr><td class="day">Game model</td><th scope="row"><a href="#free">The 3-4-3 Coachbook</a></th><td>Our free ebook, with 36 tactics boards and 20 training sessions</td></tr>
-          <tr><td class="day">Workflow</td><th scope="row"><a href="#templates">Session Planner</a></th><td>One page for each training night. From February</td></tr>
-          <tr><td class="day">Workflow</td><th scope="row"><a href="#templates">Drill Cards</a></th><td>Setup, coaching points and progressions to carry onto the pitch. From February</td></tr>
-          <tr><td class="day">Review</td><th scope="row"><a href="#templates">Match Analysis Sheet</a></th><td>Track phases, key moments and patterns from your own footage. From February</td></tr>
+          <tr><td class="day">Workflow</td><th scope="row"><a href="#templates">Monthly Microcycle Plan</a></th><td>A month calendar, a tactical plan and a page for each week</td></tr>
+          <tr><td class="day">Workflow</td><th scope="row"><a href="#templates">Training Session Cycle</a></th><td>One week from match to match, with an aim, drills and load for each day</td></tr>
+          <tr><td class="day">Workflow</td><th scope="row"><a href="#templates">Training Session Notebook</a></th><td>Session plans, drill pages and reviews to print or type into</td></tr>
+          <tr><td class="day">Workflow</td><th scope="row"><a href="#templates">Match Report Template</a></th><td>Scout your next opponent and set out a game plan</td></tr>
+          <tr><td class="day">Review</td><th scope="row"><a href="#templates">Match Analysis Template</a></th><td>Key moments, stats and every phase of play, ending with what to train next</td></tr>
         </tbody>
       </table>
     </div>
@@ -540,10 +538,10 @@ details p{color:#D9D5CC;margin:0 0 18px}
   <div class="wrap faq">
     <h2>Questions coaches ask.</h2>
     <details><summary>How do I pay?</summary><p>By card through our online store, or with PayPal. Prices are in US dollars. Schools and clubs can ask for an invoice and pay by bank transfer.</p></details>
-    <details><summary>How do the coachbooks and templates arrive?</summary><p>Straight to your email as a download right after you pay. The PDFs are made for a phone screen and a data budget, so you can share a session with your staff on WhatsApp. Templates come as files you can edit, in PowerPoint or Canva.</p></details>
+    <details><summary>How do the coachbooks and templates arrive?</summary><p>Straight to your email as a download right after you pay. The PDFs are made for a phone screen and a data budget, so you can share a session with your staff on WhatsApp. Templates come as PowerPoint files you can edit.</p></details>
     <details><summary>Can I share a coachbook with my whole club?</summary><p>Each purchase is licensed for one coach and their team. For a school or club library, contact us and we'll quote a licence.</p></details>
     <details><summary>Do you use real club footage?</summary><p>Paid products use only our own diagrams and tactics-board recreations. No club badges, broadcast clips or player photos we don't own.</p></details>
-    <details><summary>Why US dollars?</summary><p>Because we're built for any coach, anywhere, and one currency keeps the price clear for everyone. Entry products start at $4.49, small enough to buy from your own pocket without waiting for club approval.</p></details>
+    <details><summary>Why US dollars?</summary><p>Because we're built for any coach, anywhere, and one currency keeps the price clear for everyone. Coachbooks are $8.99 each, small enough to buy from your own pocket without waiting for club approval.</p></details>
   </div>
 </section>
 
@@ -612,13 +610,6 @@ const files=[
  {n:"Match Analysis Template",f:"match-analysis-template",a:"The In possession page, with a team shape and the plan against what happened",d:"Review your own match: ratings, key moments, stats, every phase of play, set pieces and chances, ending with what to train next week.",k:"PowerPoint",g:"14 slides"}
 ];
 $("#files").innerHTML=files.map(t=>`<article class="card"><img src="assets/templates/${t.f}.jpg" alt="${t.a}" width="960" height="540" loading="lazy"><h3>${t.n}</h3><p>${t.d}</p><div class="foot"><span class="soon">${t.k}</span><span>${t.g}</span></div></article>`).join("");
-
-const tpl=[
- {n:"Session Planner",d:"A one-page plan for every training night: theme, timings, the main game and a review box.",p:"$4.49",art:'<rect x="70" y="8" width="90" height="108" rx="6" fill="#15171C" stroke="#FFB23F" stroke-width="3"/><g fill="none" stroke="#1F7A4D" stroke-width="2"><rect x="84" y="24" width="62" height="44"/><line x1="115" y1="24" x2="115" y2="68"/><circle cx="115" cy="46" r="8"/></g><g stroke="#8B95A5" stroke-width="3" stroke-linecap="round"><line x1="84" y1="82" x2="146" y2="82"/><line x1="84" y1="94" x2="134" y2="94"/></g><path d="M90 58Q110 34 136 40" fill="none" stroke="#FF5B1F" stroke-width="3"/>'},
- {n:"Drill Cards",d:"Pocket cards with a diagram on the front and the setup, coaching points and progressions on the back.",p:"$5.49",art:'<g transform="rotate(-8 100 60)"><rect x="56" y="14" width="70" height="96" rx="6" fill="#1C1F26" stroke="#8B95A5" stroke-width="2"/></g><rect x="96" y="10" width="70" height="96" rx="6" fill="#15171C" stroke="#FFB23F" stroke-width="3"/><g fill="none" stroke="#1F7A4D" stroke-width="2"><rect x="106" y="22" width="50" height="50"/></g><circle cx="118" cy="56" r="5" fill="#F4F1EA"/><circle cx="142" cy="36" r="5" fill="none" stroke="#8B95A5" stroke-width="2"/><path d="M122 52L136 40" stroke="#FF5B1F" stroke-width="3"/>'},
- {n:"Match Analysis Sheet",d:"Track phases, key moments and patterns from a match you filmed on your phone, and turn them into the next session.",p:"$8.49",art:'<rect x="40" y="10" width="150" height="104" rx="6" fill="#15171C" stroke="#FFB23F" stroke-width="3"/><g fill="#1F7A4D"><rect x="56" y="70" width="14" height="30"/><rect x="78" y="56" width="14" height="44"/><rect x="100" y="44" width="14" height="56"/><rect x="122" y="62" width="14" height="38"/></g><path d="M56 40L90 30L120 34L172 20" fill="none" stroke="#FF5B1F" stroke-width="3"/><g stroke="#8B95A5" stroke-width="3" stroke-linecap="round"><line x1="148" y1="64" x2="176" y2="64"/><line x1="148" y1="76" x2="176" y2="76"/><line x1="148" y1="88" x2="168" y2="88"/></g>'}
-];
-$("#tpl").innerHTML=tpl.map(t=>`<article class="card"><svg viewBox="0 0 230 124" aria-hidden="true">${t.art}</svg><h3>${t.n}</h3><p>${t.d}</p><div class="foot"><span class="soon">PDF + Canva</span><b>${t.p}</b></div></article>`).join("");
 
 const books=[
  {n:"The 4-3-3 Coachbook",f:"4-3-3-coachbook",g:24,s:3},
