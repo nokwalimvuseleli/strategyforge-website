@@ -26,12 +26,12 @@ const open = async work => {
 const file = async (box, person) => {
   const { message } = await nodemailer.createTransport({ streamTransport: true, buffer: true }).sendMail({
     from: MAILBOX, to: MAILBOX, subject: `Free pack sign-up: ${person.name}`,
-    text: `Name: ${person.name}\nClub: ${person.club}\nEmail: ${person.email}\nCellphone: ${person.phone}\nSigned up: ${person.at} UTC\n`,
+    text: `Name: ${person.name}\nClub: ${person.club}\nEmail: ${person.email}\n${person.phone ? `Cellphone: ${person.phone}\n` : ""}Signed up: ${person.at} UTC\n`,
   });
   if (!await box.append(FOLDER, message, ["\\Seen"])) throw new Error("append");
 };
 
-/* Reads one sign-up message, in today's wording or the older one. Returns null for anything else, and for our own tests. */
+/* Reads one sign-up message, in today's wording or the older ones. Only sign-ups up to 1 January 2027 have a cellphone number. Returns null for anything else, and for our own tests. */
 const parse = text => {
   const get = label => (text.match(new RegExp(`^${label}: *(.*)$`, "mi")) || [])[1]?.trim() || "";
   const given = v => v === "Not given" ? "" : v;
@@ -82,6 +82,8 @@ module.exports = {
       }
     const once = new Map();
     for (const p of listed.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0)) if (!once.has(same(p))) once.set(same(p), p);
-    return [...once.values()];
+    /* Someone who gave a number before and signs up again without one stays on one line, the one with the number. */
+    const numbered = new Set([...once.values()].filter(p => p.phone).map(p => same({ ...p, phone: "" })));
+    return [...once.values()].filter(p => p.phone || !numbered.has(same(p)));
   }),
 };
