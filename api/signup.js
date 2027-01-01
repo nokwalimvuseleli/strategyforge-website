@@ -4,13 +4,12 @@ const { okEmail, line, handler } = require("./_mail");
 const { cell, save } = require("./_list");
 const { book } = require("./_book");
 
-const okPhone = v => /^\+?[\d\s().-]+$/.test(v) && /^\d{7,15}$/.test(v.replace(/\D/g, ""));
 /* Anyone can type any name and address here, so only a plain name goes into the email we send out. */
 const plainName = v => /^[\p{L}\p{M}][\p{L}\p{M}' -]{0,29}$/u.test(v) ? v : "";
 
 module.exports = handler("signup", b => {
-  const name = cell(b.name, 100), club = cell(b.club, 100), email = line(b.email, 254), phone = line(b.phone, 40), role = line(b.role, 60);
-  if (!name || !club || !okEmail(email) || !okPhone(phone)) return null;
+  const name = cell(b.name, 100), club = cell(b.club, 100), email = line(b.email, 254), role = line(b.role, 60);
+  if (!name || !club || !okEmail(email)) return null;
   const first = plainName(name.split(" ")[0]);
 
   return {
@@ -29,11 +28,11 @@ StrategyForge Football
 https://www.strategyforgefootball.com/`,
       attachments: [{ filename: "StrategyForge-The-1-3-4-3-Coachbook.pdf", content: await book(), contentType: "application/pdf" }],
     }),
-    save: () => save({ name, club, email, phone }),
+    save: () => save({ name, club, email }),
     owner: delivered => ({
       replyTo: { name, address: email },
       subject: `${!delivered ? "ACTION NEEDED, ebook not sent: free pack sign-up" : "Free pack sign-up"}: ${name}`,
-      text: `Name: ${name}\nClub: ${club}\nEmail: ${email}\nCellphone: ${phone}\nCoaches: ${role || "Not given"}\nSigned up: ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC\nThe 1-3-4-3 Coachbook: ${delivered ? "emailed to them" : "NOT sent, please email it to them yourself"}\n\n--\nSent from the free pack sign-up on strategyforgefootball.com. This person asked for The 1-3-4-3 Coachbook and Forge Notes.`,
+      text: `Name: ${name}\nClub: ${club}\nEmail: ${email}\nRole: ${role || "Not given"}\nSigned up: ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC\nThe 1-3-4-3 Coachbook: ${delivered ? "emailed to them" : "NOT sent, please email it to them yourself"}\n\n--\nSent from the free pack sign-up on strategyforgefootball.com. This person asked for The 1-3-4-3 Coachbook and Forge Notes.`,
     }),
   };
 });

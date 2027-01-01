@@ -5,7 +5,8 @@ const { read } = require("./_list");
 
 const KEY_SHA256 = "916904237f31d2963fd78341fa69a27c439d0757be27ce41c37d12fe2b37e13d";
 
-/* Grouping the digits keeps a spreadsheet from turning the number into a sum and dropping its + or its first 0. */
+/* The form no longer asks for a number, but the column stays for the people who gave one.
+   Grouping the digits keeps a spreadsheet from turning the number into a sum and dropping its + or its first 0. */
 const phone = v => {
   const d = v.replace(/\D/g, "");
   return (v.startsWith("+") ? "+" : "") + [d.slice(0, -7), d.slice(-7, -4), d.slice(-4)].filter(Boolean).join(" ");
