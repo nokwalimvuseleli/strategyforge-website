@@ -118,7 +118,6 @@ body .toggle button{position:relative;transition:color .25s}body .toggle button[
 .pop{animation:pop .45s var(--ease)}@keyframes pop{from{opacity:.1;transform:translateY(-10px)}}
 .big{display:inline-block}
 body .flow div{position:relative}.flow div::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--molten));transform-origin:left;transition:transform .8s var(--ease) calc(var(--d,0s) + .2s)}
-.vol{perspective:1100px}body .cover{transform:rotate(-2deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease);box-shadow:0 34px 70px -24px #000,0 0 70px -18px rgba(255,91,31,.45),0 0 0 1px var(--edge)}
 @media(prefers-reduced-transparency:reduce){html body .wrap :is(.board,.card,.plan-box,.form,.pillars,.offer,details,.count div,.who div,.vals div){background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.top::before{background:var(--anvil);-webkit-backdrop-filter:none;backdrop-filter:none}}
 body .count .when{background:none;border:0;box-shadow:none}
 </style>
@@ -172,9 +171,9 @@ body .count .when{background:none;border:0;box-shadow:none}
       <p class="lead">StrategyForge Football turns real matches into plans, drills and templates you can use this week. Pro-club methods, explained so you can run them on Tuesday, wherever you coach.</p>
       <div class="count" id="count" aria-live="polite">
         <div><b data-u="d">--</b><span>days</span></div><div><b data-u="h">--</b><span>hours</span></div><div><b data-u="m">--</b><span>min</span></div>
-        <p class="when" id="when">until the free pack and Forge Playbook Vol. 1 go live.</p>
+        <p class="when" id="when">until launch day.</p>
       </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#free">Get the free starter pack</a><a class="btn ghost" href="#playbooks">See Playbook Vol. 1</a></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#free">Get the free starter pack</a><a class="btn ghost" href="#playbooks">See the playbooks</a></div>
     </div>
     <figure class="board" style="margin:0">
       <svg viewBox="0 0 1050 680" role="img" aria-labelledby="bt">
@@ -219,7 +218,7 @@ body .count .when{background:none;border:0;box-shadow:none}
     </div>
     <div class="flow">
       <div><b>Watch</b><p>Free tactical breakdowns every week on TikTok, Instagram, X and Facebook.</p></div>
-      <div><b>Grab the pack</b><p>The free 4-Week Pressing Starter Pack: four sessions with diagrams and coaching points.</p></div>
+      <div><b>Grab the pack</b><p>The 3-4-3, our free ebook: 48 pages, 36 tactics boards and 20 training sessions.</p></div>
       <div><b>Coach it</b><p>Playbooks and templates that turn a Saturday match into Tuesday's session.</p></div>
       <div><b>Go further</b><p>Forge Club for the whole library, or Forge Coaching for your team and your opponents.</p></div>
     </div>
@@ -227,33 +226,19 @@ body .count .when{background:none;border:0;box-shadow:none}
 </section>
 
 <style>
-.vol{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
-.cover{border-radius:6px;box-shadow:0 30px 60px -24px #000,0 0 0 1px var(--line);transform:rotate(-2deg);max-width:min(380px,82%);margin:0 auto}
-.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 6px}
-.price b{font:400 44px/1 var(--h);color:var(--chalk);white-space:nowrap}.price s{color:var(--steel);font:600 20px var(--m)}
-.tag{display:inline-block;background:var(--ember);color:#15171C;font:600 14px var(--sub);padding:5px 10px;border-radius:4px}
 .ticks{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
 .ticks li{padding-left:28px;position:relative}.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border:solid var(--ember);border-width:0 0 3px 3px;transform:rotate(-45deg)}
-.series{margin-top:10px;font-size:15px;color:var(--steel)}
-@media(max-width:760px){.vol{grid-template-columns:minmax(0,1fr)}}
+.cards.books{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px}
+.books .card{padding:14px}.books img{width:100%;border-radius:6px;margin-bottom:14px}.books h3{font-size:18px}.books .foot{font-size:13px}
+@media(max-width:900px){.cards.books{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.cards.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.books .card{padding:10px}.books h3{font-size:16px}}
 </style>
 <section class="band grid-bg" id="playbooks">
-  <div class="wrap vol">
-    <img class="cover" src="assets/vol1-cover.jpg" alt="Cover of Forge Playbook Vol. 1: Pressing Playbook" width="640" height="960" loading="lazy">
-    <div>
-      <span class="plan">Forge Playbooks</span>
-      <h2>Vol. 1: Pressing</h2>
-      <p class="lead">How to win the ball back in six seconds. The system, the triggers, the drills and the session plans, drawn as tactics boards you can read on a phone.</p>
-      <ul class="ticks">
-        <li>A complete pressing system, from the first trigger to the regain</li>
-        <li>Drills with diagrams and coaching points for every step</li>
-        <li>Ready session plans you can run on Tuesday</li>
-        <li>WhatsApp-friendly PDF that works on a phone and a data budget</li>
-      </ul>
-      <div class="price"><b>$10.99</b><span class="tag">$8.49 in launch week, 12–18 Jan</span></div>
-      <p class="series">A new playbook every month after that: team systems, tactical reviews and positional guides. Vol. 2 covers build-up play.</p>
-      <a class="btn" href="#free">Tell me when it's live</a>
-    </div>
+  <div class="wrap" id="ebooks">
+    <span class="plan">Forge Playbooks</span>
+    <h2>Ebooks, $9 each.</h2>
+    <p class="lead muted">Eleven StrategyForge Playbooks on formations, build-up, set pieces and training. Each one is a PDF with tactics boards and session plans.</p>
+    <div class="cards books" id="books"></div>
+    <a class="btn" href="#contact" data-topic="other">Ask about an ebook</a>
   </div>
 </section>
 
@@ -270,7 +255,7 @@ body .count .when{background:none;border:0;box-shadow:none}
   <div class="wrap">
     <span class="plan">Forge Templates · from February 2027</span>
     <h2>Templates for the touchline.</h2>
-    <p class="lead muted">Print them, or edit them in Canva tonight. Each comes as a PDF and an editable Canva file. The first 100 buyers of Vol. 1 get the session planner free.</p>
+    <p class="lead muted">Print them, or edit them in Canva tonight. Each comes as a PDF and an editable Canva file.</p>
     <div class="cards" id="tpl"></div>
   </div>
 </section>
@@ -354,30 +339,38 @@ body .count .when{background:none;border:0;box-shadow:none}
 .form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
 .form label{display:block;font:600 15px var(--sub);margin:0 0 6px}.form .f{margin-bottom:16px}
 .msg{margin:14px 0 0;font-size:15px;color:var(--molten);min-height:1.5em}
-.week{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--line)}
-.week div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-.week b{font:600 15px var(--m);color:var(--molten)}
+.shape{display:block;width:100%;max-width:380px;height:auto;margin-top:26px;border-radius:12px;border:1px solid var(--edge);box-shadow:0 30px 60px -30px #000}
+.shape .nums{font:400 15px var(--h);fill:#fff;text-anchor:middle}
+@media(max-width:820px){.shape{max-width:300px;margin-inline:auto}}
 @media(max-width:820px){.free{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band warm" id="free">
   <div class="wrap free">
     <div>
-      <span class="plan">Free · drops 12 January</span>
-      <h2>The 4-Week Pressing Starter Pack.</h2>
-      <p class="lead">Four session plans with diagrams and coaching points, free for your email address. Then one breakdown, one drill and one useful idea every Friday in Forge Notes.</p>
-      <div class="week">
-        <div><b>Monday</b><span>Match breakdown: one key pattern from the weekend</span></div>
-        <div><b>Tuesday</b><span>Drill of the week on the WhatsApp channel</span></div>
-        <div><b>Wednesday</b><span>Drill video with diagram and coaching points</span></div>
-        <div><b>Friday</b><span>Forge Notes email and the coaching question</span></div>
-      </div>
+      <span class="plan">Free · sign up now</span>
+      <h2>The 3-4-3 ebook.</h2>
+      <p class="lead">How the back three builds, the wing-backs stretch and the 5-2-3 presses. 48 pages, 36 tactics boards and 20 training sessions, free when you sign up. Then one breakdown, one drill and one useful idea every Friday in Forge Notes.</p>
+      <svg class="shape" viewBox="16 0 563.3 842" role="img" aria-labelledby="shape-t">
+        <title id="shape-t">The 3-4-3 from the ebook cover: goalkeeper 1, back three 6, 5 and 4, midfield four 3, 14, 8 and 2, front three 11, 9 and 7, joined by passing lines on a full pitch</title>
+        <defs><radialGradient id="halo"><stop offset=".4" stop-color="#F5B700" stop-opacity=".45"/><stop offset="1" stop-color="#F5B700" stop-opacity="0"/></radialGradient></defs>
+        <path fill="#0D2A20" d="M0 0h595.3v842H0z"/><path fill="#0F6B43" opacity=".2" d="M0 0h595.3v52.6H0zM0 105.2h595.3v52.6H0zM0 210.4h595.3v52.6H0zM0 315.6h595.3v52.6H0zM0 420.8h595.3v52.6H0zM0 526h595.3v52.6H0zM0 631.2h595.3v52.6H0zM0 736.4h595.3v52.6H0z"/><path fill="#12804F" opacity=".42" d="M0 52.6h595.3v52.6H0zM0 157.8h595.3v52.6H0zM0 263h595.3v52.6H0zM0 368.2h595.3v52.6H0zM0 473.4h595.3v52.6H0zM0 578.6h595.3v52.6H0zM0 683.8h595.3v52.6H0zM0 789h595.3v52.6H0z"/>
+        <g fill="none" stroke="#F4F4EF" stroke-width="1.4" opacity=".78"><path d="M32.4 11.4h530.5v819.1H32.4zM32.4 420.9h530.5M140.4 830.5V701.8h314.5v128.7M226.2 830.5v-42.9h142.9v42.9M140.4 11.4v128.7h314.5V11.4M226.2 11.4v42.9h142.9V11.4M240.6 701.8a71.4 71.4 0 0 1 114.1 0M240.6 140.1a71.4 71.4 0 0 0 114.1 0M32.4 18.8a7.4 7.4 0 0 0 7.4-7.4M555.5 11.4a7.4 7.4 0 0 0 7.4 7.4M562.9 823.1a7.4 7.4 0 0 0-7.4 7.4M39.8 830.5a7.4 7.4 0 0 0-7.4-7.4"/><circle cx="297.6" cy="420.9" r="71.4"/></g>
+        <g fill="#F4F4EF"><circle cx="297.6" cy="744.7" r="1.9"/><circle cx="297.6" cy="97.2" r="1.9"/></g>
+        <path fill="none" stroke="#F5B700" stroke-width="1.2" opacity=".75" d="M297.6 791.5L172.8 674.5M297.6 791.5L297.6 697.9M297.6 791.5L422.4 674.5M172.8 674.5L297.6 697.9M297.6 697.9L422.4 674.5M172.8 674.5L79.2 518.5M422.4 674.5L516.1 518.5M172.8 674.5L235.2 541.9M422.4 674.5L360.1 541.9M297.6 697.9L235.2 541.9M297.6 697.9L360.1 541.9M235.2 541.9L360.1 541.9M79.2 518.5L235.2 541.9M516.1 518.5L360.1 541.9M79.2 518.5L141.6 346.8M516.1 518.5L453.6 346.8M235.2 541.9L141.6 346.8M360.1 541.9L453.6 346.8M141.6 346.8L297.6 261M453.6 346.8L297.6 261M235.2 541.9L297.6 261M360.1 541.9L297.6 261"/>
+        <circle cx="297.6" cy="420.9" r="9" fill="#fff"/><path fill="#0B1726" stroke="#0B1726" stroke-width=".9" d="M297.6 416.6l4.1 3-1.5 4.8h-5.1l-1.6-4.8zM297.6 416.6v-4.7M301.7 419.6l4.6-1.5M293.5 419.6l-4.5-1.5M300.2 424.4l2.8 3.7M295.1 424.4l-2.8 3.7"/>
+        <g fill="url(#halo)"><circle cx="297.6" cy="791.5" r="27"/><circle cx="172.8" cy="674.5" r="27"/><circle cx="297.6" cy="697.9" r="27"/><circle cx="422.4" cy="674.5" r="27"/><circle cx="79.2" cy="518.5" r="27"/><circle cx="235.2" cy="541.9" r="27"/><circle cx="360.1" cy="541.9" r="27"/><circle cx="516.1" cy="518.5" r="27"/><circle cx="141.6" cy="346.8" r="27"/><circle cx="297.6" cy="261" r="27"/><circle cx="453.6" cy="346.8" r="27"/></g><g fill="#0B1726" stroke="#F5B700" stroke-width="2.4"><circle cx="297.6" cy="791.5" r="14"/><circle cx="172.8" cy="674.5" r="14"/><circle cx="297.6" cy="697.9" r="14"/><circle cx="422.4" cy="674.5" r="14"/><circle cx="79.2" cy="518.5" r="14"/><circle cx="235.2" cy="541.9" r="14"/><circle cx="360.1" cy="541.9" r="14"/><circle cx="516.1" cy="518.5" r="14"/><circle cx="141.6" cy="346.8" r="14"/><circle cx="297.6" cy="261" r="14"/><circle cx="453.6" cy="346.8" r="14"/></g>
+        <g class="nums" transform="translate(0 .7)"><text x="297.6" y="796.1">1</text><text x="172.8" y="679.1">6</text><text x="297.6" y="702.5">5</text><text x="422.4" y="679.1">4</text><text x="79.2" y="523.1">3</text><text x="235.2" y="546.5">14</text><text x="360.1" y="546.5">8</text><text x="516.1" y="523.1">2</text><text x="141.6" y="351.4">11</text><text x="297.6" y="265.6">9</text><text x="453.6" y="351.4">7</text></g>
+      </svg>
     </div>
     <form class="form" id="signup" novalidate>
       <h3>Send me the free pack</h3>
-      <p class="muted" style="font-size:15px">We'll email it the moment it goes live. Unsubscribe whenever you like.</p>
-      <div class="f"><label for="s-name">First name</label><input id="s-name" name="name" autocomplete="given-name"></div>
+      <p class="muted" style="font-size:15px">Sign up and we'll email you The 3-4-3 as a PDF straight away. Unsubscribe whenever you like.</p>
+      <div class="f"><label for="s-name">Name and surname</label><input id="s-name" name="name" autocomplete="name" maxlength="100" required></div>
+      <div class="f"><label for="s-club">Club, school or team</label><input id="s-club" name="club" autocomplete="organization" placeholder="No club? Write None" maxlength="100" required></div>
       <div class="f"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" placeholder="you@club.com" required></div>
+      <div class="f"><label for="s-phone">Cellphone number, with country code</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 7700 900123" maxlength="40" required></div>
       <div class="f"><label for="s-role">I coach</label><select id="s-role" name="role"><option>A school team</option><option>A grassroots or junior club</option><option>An amateur or semi-pro side</option><option>I'm a fan or aspiring analyst</option><option>I'm a player</option></select></div>
+      <div hidden><label for="s-website">Leave this empty</label><input id="s-website" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit" style="width:100%">Send me the pack</button>
       <p class="msg" id="s-msg" role="status"></p>
     </form>
@@ -493,6 +486,21 @@ const tpl=[
 ];
 $("#tpl").innerHTML=tpl.map(t=>`<article class="card"><svg viewBox="0 0 230 124" aria-hidden="true">${t.art}</svg><h3>${t.n}</h3><p>${t.d}</p><div class="foot"><span class="soon">PDF + Canva</span><b>${t.p}</b></div></article>`).join("");
 
+const books=[
+ {n:"The 4-3-3 Blueprint",f:"4-3-3-blueprint",g:24,s:3},
+ {n:"The 4-2-3-1",f:"4-2-3-1",g:48,s:20},
+ {n:"The 4-4-2",f:"4-4-2",g:50,s:20},
+ {n:"The 4-2-2-2",f:"4-2-2-2",g:48,s:20},
+ {n:"The 3-5-2",f:"3-5-2",g:50,s:20},
+ {n:"The 4-3-2-1",f:"4-3-2-1",g:48,s:20},
+ {n:"The Set-Piece Playbook",f:"set-piece-playbook",g:48,s:20},
+ {n:"Tactical Periodisation",f:"tactical-periodisation",g:85,s:100},
+ {n:"Modern Trends in Build-Up",f:"modern-trends-in-build-up",g:48,s:20},
+ {n:"The 1-3-1-3-3",f:"1-3-1-3-3",g:78,s:20},
+ {n:"The Positional Play Playbook",f:"positional-play-playbook",g:55,s:10}
+];
+$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$9</b></div></article>`).join("");
+
 const coach=[
  {n:"1-on-1 video call",d:"60 minutes on your game model, your sessions or your analysis.",p:"$25"},
  {n:"Custom opposition report",d:"Send footage of a named opponent and get their patterns, threats and a plan to beat them. From February.",p:"$67"},
@@ -505,7 +513,7 @@ const launch=new Date("2027-01-11T22:00:00Z");
 /* change a figure, and animate it only when it really changes */
 const put=(el,v)=>{v=String(v);if(el.textContent===v)return;el.textContent=v;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")};
 const tick=()=>{const ms=launch-Date.now();
- if(ms<=0){$("#count").innerHTML='<p class="when" style="max-width:none;color:var(--molten)">We\'re live. The free pack and Forge Playbook Vol. 1 are out now.</p>';return clearInterval(cd)}
+ if(ms<=0){$("#count").innerHTML='<p class="when" style="max-width:none;color:var(--molten)">We\'re live. Browse the playbooks below.</p>';return clearInterval(cd)}
  const m=Math.floor(ms/6e4);put($('[data-u=d]'),Math.floor(m/1440));put($('[data-u=h]'),String(Math.floor(m/60)%24).padStart(2,"0"));put($('[data-u=m]'),String(m%60).padStart(2,"0"))};
 const cd=setInterval(tick,15000);tick();
 
@@ -521,10 +529,19 @@ menu.addEventListener("click",()=>{const o=links.classList.toggle("open");menu.s
 links.addEventListener("click",e=>{if(e.target.tagName==="A"){links.classList.remove("open");menu.setAttribute("aria-expanded",false)}});
 document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",()=>{$("#c-topic").value=a.dataset.topic}));
 
-/* forms: the contact form emails info@ through /api/contact; sign-up is not connected yet, so say so honestly */
+/* forms: the contact form emails info@ through /api/contact; the free pack sign-up goes through /api/signup, which also emails the ebook */
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-$("#signup").addEventListener("submit",e=>{e.preventDefault();const em=$("#s-email").value.trim();
- $("#s-msg").textContent=okEmail(em)?"Thanks. Sign-ups open with the store on 12 January; for now, email info@strategyforgefootball.com and we'll add you.":"Please enter a valid email address."});
+const okPhone=v=>/^\+?[\d\s().-]+$/.test(v)&&/^\d{7,15}$/.test(v.replace(/\D/g,""));
+$("#signup").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#s-msg");if(btn.disabled)return;
+ const name=$("#s-name").value.trim(),club=$("#s-club").value.trim(),email=$("#s-email").value.trim(),phone=$("#s-phone").value.trim();
+ if(!name){out.textContent="Please enter your name.";return}
+ if(!club){out.textContent="Please enter your club, school or team. If you don't have one, write None.";return}
+ if(!okEmail(email)){out.textContent="Please enter a valid email address.";return}
+ if(!okPhone(phone)){out.textContent="Please enter a valid cellphone number, with your country code.";return}
+ btn.disabled=true;out.textContent="Sending your ebook...";let ok=false,sent=false;
+ try{const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,club,email,phone,role:$("#s-role").value,website:$("#s-website").value})});const d=await r.json();ok=r.ok&&d.ok===true;sent=d.delivered!==false}catch{}
+ btn.disabled=false;if(ok)f.reset();
+ out.textContent=ok?sent?"You're signed up. The 3-4-3 is on its way to your inbox. If you don't see it in a few minutes, check your spam folder.":"You're signed up, but the ebook email didn't send. We'll send it to you ourselves.":"Sorry, your sign-up didn't go through. Please email info@strategyforgefootball.com and we'll add you."});
 $("#enquiry").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#c-out");if(btn.disabled)return;
  if(!$("#c-name").value.trim()||!okEmail($("#c-email").value.trim())||!$("#c-msg").value.trim()){$("#c-out").textContent="Please fill in your name, email and message.";return}
  btn.disabled=true;out.textContent="Sending...";let ok=false;
@@ -564,16 +581,16 @@ $("#play").addEventListener("click",play);
 frame(0);
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect()}});io.observe($(".board"));
 }
-/* motion: scroll reveals, pointer light, cover tilt, hero sparks, current section */
+/* motion: scroll reveals, pointer light, hero sparks, current section */
 {
 const all=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,mouse=matchMedia("(hover:hover) and (pointer:fine)").matches;
 if(!calm&&"IntersectionObserver" in window){
  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");seen.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
  const rv=(el,i=0)=>{el.classList.add("rv");el.style.setProperty("--d",i*.08+"s");seen.observe(el)};
- all(".flow,.cards,.rows,.who,.vals,.week").forEach(g=>[...g.children].forEach((c,i)=>rv(c,i%4)));
+ all(".flow,.cards,.rows,.who,.vals").forEach(g=>[...g.children].forEach((c,i)=>rv(c,i%4)));
  all(".faq details").forEach(c=>rv(c));
- all(".band:not(.hero) :is(.plan,h2,.lead,.ticks,.price,.pillars,.plan-box,.form,.offer,.direct),.cover,.foot-in").forEach(c=>rv(c));
+ all(".band:not(.hero) :is(.plan,h2,.lead,.ticks,.pillars,.plan-box,.form,.offer,.direct),.foot-in").forEach(c=>rv(c));
  const box=document.createElement("div");box.className="sparks";box.setAttribute("aria-hidden","true");
  box.innerHTML=Array.from({length:mouse?16:9},()=>{const r=Math.random;return `<i style="left:${(r()*100).toFixed(1)}%;--s:${(2+r()*3).toFixed(1)}px;--t:${(9+r()*9).toFixed(1)}s;--w:-${(r()*16).toFixed(1)}s;--x:${(r()*120-60).toFixed(0)}px"></i>`}).join("");
  const hero=document.querySelector(".hero");hero.prepend(box);
@@ -582,10 +599,6 @@ if(!calm&&"IntersectionObserver" in window){
 if(mouse){
  all(".card,.plan-box,.form,.who div,.vals div,.pillars>div").forEach(el=>{el.classList.add("sheen");
   el.addEventListener("pointermove",e=>{const b=el.getBoundingClientRect();el.style.setProperty("--mx",e.clientX-b.left+"px");el.style.setProperty("--my",e.clientY-b.top+"px")})});
- const cover=document.querySelector(".cover"),vol=document.querySelector(".vol");
- if(!calm){vol.addEventListener("pointermove",e=>{const b=cover.getBoundingClientRect(),c=(v,m)=>Math.max(-m,Math.min(m,v));
-   cover.style.setProperty("--ry",c((e.clientX-b.left-b.width/2)/b.width*14,10)+"deg");cover.style.setProperty("--rx",c((b.top+b.height/2-e.clientY)/b.height*12,8)+"deg")});
-  vol.addEventListener("pointerleave",()=>{cover.style.removeProperty("--rx");cover.style.removeProperty("--ry")})}
 }
 if("IntersectionObserver" in window){
  const nav=all("#links a"),spy=new IntersectionObserver(es=>es.forEach(e=>{const a=nav.find(a=>a.hash==="#"+e.target.id);if(!a)return;

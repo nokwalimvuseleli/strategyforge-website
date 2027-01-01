@@ -2,6 +2,8 @@
   "name": "strategyforge-website",
   "private": true,
   "dependencies": {
+    "imapflow": "^2.16.0",
+    "mailparser": "^3.15.17",
     "nodemailer": "^11.4.1"
   }
 }
