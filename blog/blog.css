@@ -15,10 +15,10 @@ p{margin:0 0 1em;max-width:66ch}.muted{color:var(--steel)}
 .nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}.brand img{width:46px;height:60px!important}.foot .brand img{width:92px;height:121px!important}@media(max-width:600px){.brand img{width:40px;height:53px!important}}
 .word{font:700 19px/1 Cinzel,serif;letter-spacing:.02em}.word b{color:var(--molten);font-weight:700}.word small{display:block;font:500 10px/1 var(--m);letter-spacing:.5em;color:var(--steel);margin-top:5px}
-.links{display:flex;gap:4px;margin:0 0 0 auto;padding:0;list-style:none;flex-wrap:wrap}.links a{display:block;padding:10px 12px;text-decoration:none;font:600 15px var(--sub);color:var(--steel);border-radius:6px}.links a:hover{color:var(--chalk)}
+.links{display:flex;gap:4px;margin:0 0 0 auto;padding:0;list-style:none;flex-wrap:wrap}.links a{display:block;padding:10px 9px;text-decoration:none;font:600 15px var(--sub);color:var(--steel);border-radius:6px}.links a:hover{color:var(--chalk)}
 .nav .btn{min-height:42px;padding:0 16px;flex:none}
 .menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--chalk);border-radius:6px;min-height:44px;padding:0 14px;font:600 15px var(--sub)}
-@media(max-width:1150px){.menu{display:block}.nav .btn{display:none}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--anvil);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{font-size:17px}}
+@media(max-width:1239px){.menu{display:block}.nav .btn{display:none}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--anvil);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{font-size:17px}}
 .foot{background:#0C0D10;border-top:1px solid var(--line);padding:56px max(5vw,16px) 32px}
 .foot-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:28px}
 .foot h4{font:600 14px var(--m);color:var(--steel);margin:0 0 12px}.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.foot ul a{text-decoration:none;color:#D9D5CC}.foot ul a:hover{color:var(--molten)}
