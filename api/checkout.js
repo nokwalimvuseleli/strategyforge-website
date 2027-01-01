@@ -22,7 +22,6 @@ module.exports = async (req, res) => {
   if (!Array.isArray(b.books) || !books || !okEmail(email)) return res.status(400).json({ ok: false, error: "invalid" });
   /* The buyer ticks a box: send the books at once, and accept the terms and the refund policy. */
   if (b.agreed !== true) return res.status(400).json({ ok: false, error: "not_agreed" });
-  if (mode() === "off") return res.status(503).json({ ok: false, error: "closed" });
   if (mode() === "test" && email.toLowerCase() !== MAILBOX) return res.status(403).json({ ok: false, error: "test_only" });
   if (tooMany(address(req))) return res.status(429).json({ ok: false, error: "busy" });
 
@@ -30,6 +29,8 @@ module.exports = async (req, res) => {
   try {
     /* Never take money for a book that can't be sent. */
     await ready(books);
+    /* Checked only now, so that new books can be filed and checked before payments open. */
+    if (mode() === "off") return res.status(503).json({ ok: false, error: "closed" });
     const amount = await zar(books.length) * 100, reference = `SFF-${randomBytes(12).toString("hex")}`;
     const d = await paystack("/transaction/initialize", {
       email, amount: String(amount), currency: "ZAR", reference, callback_url: `${SITE}/thank-you`,
