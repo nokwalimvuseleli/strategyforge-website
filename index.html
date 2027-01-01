@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StrategyForge Football | Football coachbooks and coaching session plans</title>
-<meta name="description" content="StrategyForge Football turns real matches into plans, drills and templates coaches can use this week. Forge Coachbooks, Forge Templates, Forge Club and Forge Coaching, for any coach, anywhere.">
+<meta name="description" content="StrategyForge Football turns real matches into plans, drills and templates coaches can use this week. Forge Coachbooks, Forge Templates and Forge Coaching, for any coach, anywhere.">
 <meta name="theme-color" content="#15171C">
 <link rel="canonical" href="https://www.strategyforgefootball.com/">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="en">
 <meta property="og:url" content="https://www.strategyforgefootball.com/">
 <meta property="og:title" content="StrategyForge Football | Football coachbooks and coaching session plans">
-<meta property="og:description" content="StrategyForge Football turns real matches into plans, drills and templates coaches can use this week. Forge Coachbooks, Forge Templates, Forge Club and Forge Coaching, for any coach, anywhere.">
+<meta property="og:description" content="StrategyForge Football turns real matches into plans, drills and templates coaches can use this week. Forge Coachbooks, Forge Templates and Forge Coaching, for any coach, anywhere.">
 <meta property="og:image" content="https://www.strategyforgefootball.com/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -58,8 +58,8 @@ input,select,textarea{font:16px var(--b);color:var(--chalk);background:var(--dee
 .deep{background:rgba(11,12,16,.55)}.warm{background:linear-gradient(180deg,rgba(11,12,16,.55),rgba(60,28,12,.42))}
 body .foot{background:rgba(9,10,13,.8)}
 
-body :is(.board,.card,.plan-box,.form,.pillars,.offer,details,.count div,.who div,.vals div){position:relative;background:linear-gradient(145deg,var(--g1),var(--g2) 60%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 22px 44px -28px rgba(0,0,0,.85)}
-body :is(.board,.plan-box,.form,.pillars){-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+body :is(.board,.card,.form,.pillars,.offer,details,.count div,.who div,.vals div){position:relative;background:linear-gradient(145deg,var(--g1),var(--g2) 60%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 22px 44px -28px rgba(0,0,0,.85)}
+body :is(.board,.form,.pillars){-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
 @media(min-width:861px){body :is(.card,.offer,details,.count div,.who div,.vals div){-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}}
 body .wrap .board{background:linear-gradient(145deg,rgba(28,31,38,.72),rgba(13,15,19,.72))}
 body .wrap .offer{border-left:3px solid var(--ember)}
@@ -95,10 +95,6 @@ body .top{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;bord
 .btn:not(.ghost)::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-110%)}
 .btn.ghost{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 @media(hover:hover){.btn:hover{transform:translateY(-2px)}.btn:not(.ghost):hover::after{transform:translateX(110%);transition:transform .7s var(--ease)}}
-@supports selector(:has(a)){body .toggle{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;background:rgba(9,10,13,.55);border-color:var(--edge)}
-.toggle::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:6px;background:var(--chalk);transition:transform .35s var(--ease)}
-.toggle:has([data-bill=y][aria-pressed=true])::before{transform:translateX(100%)}
-body .toggle button{position:relative;transition:color .25s}body .toggle button[aria-pressed=true]{background:none}}
 
 /* hero */
 .hero{position:relative}.hero-in{position:relative}
@@ -116,9 +112,8 @@ body .toggle button{position:relative;transition:color .25s}body .toggle button[
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
 @keyframes float{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
 .pop{animation:pop .45s var(--ease)}@keyframes pop{from{opacity:.1;transform:translateY(-10px)}}
-.big{display:inline-block}
 body .flow div{position:relative}.flow div::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--molten));transform-origin:left;transition:transform .8s var(--ease) calc(var(--d,0s) + .2s)}
-@media(prefers-reduced-transparency:reduce){html body .wrap :is(.board,.card,.plan-box,.form,.pillars,.offer,details,.count div,.who div,.vals div){background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.top::before{background:var(--anvil);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){html body .wrap :is(.board,.card,.form,.pillars,.offer,details,.count div,.who div,.vals div){background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.top::before{background:var(--anvil);-webkit-backdrop-filter:none;backdrop-filter:none}}
 body .count .when{background:none;border:0;box-shadow:none}
 </style>
 </head>
@@ -140,7 +135,7 @@ body .count .when{background:none;border:0;box-shadow:none}
     <a class="brand" href="#top" aria-label="StrategyForge Football home"><img src="assets/crest-sm.png" alt="" width="34" height="42"><span class="word">STRATEGY<b>FORGE</b><small>FOOTBALL</small></span></a>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
     <ul class="links" id="links">
-      <li><a href="#coachbooks">Coachbooks</a></li><li><a href="#templates">Templates</a></li><li><a href="#club">Forge Club</a></li><li><a href="#coaching">Coaching</a></li><li><a href="#story">Our story</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="#coachbooks">Coachbooks</a></li><li><a href="#templates">Templates</a></li><li><a href="#coaching">Coaching</a></li><li><a href="#blog">Blog</a></li><li><a href="#story">Our story</a></li><li><a href="#contact">Contact</a></li>
     </ul>
     <a class="btn" href="#free">Get the free pack</a>
   </nav>
@@ -220,14 +215,12 @@ body .count .when{background:none;border:0;box-shadow:none}
       <div><b>Watch</b><p>Free tactical breakdowns every week on TikTok, Instagram, X and Facebook.</p></div>
       <div><b>Grab the pack</b><p>The 3-4-3, our free ebook: 48 pages, 36 tactics boards and 20 training sessions.</p></div>
       <div><b>Coach it</b><p>Coachbooks and templates that turn a Saturday match into Tuesday's session.</p></div>
-      <div><b>Go further</b><p>Forge Club for the whole library, or Forge Coaching for your team and your opponents.</p></div>
+      <div><b>Go further</b><p>Forge Coaching for your team and your opponents, from a 1-on-1 call to a full match plan.</p></div>
     </div>
   </div>
 </section>
 
 <style>
-.ticks{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
-.ticks li{padding-left:28px;position:relative}.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border:solid var(--ember);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 .cards.books{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px}
 .books .card{padding:14px}.books img{width:100%;border-radius:6px;margin-bottom:14px}.books h3{font-size:18px}.books .foot{font-size:13px}
 @media(max-width:900px){.cards.books{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.cards.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.books .card{padding:10px}.books h3{font-size:16px}}
@@ -262,38 +255,6 @@ body .count .when{background:none;border:0;box-shadow:none}
 </section>
 
 <style>
-.club{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.plan-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;position:relative;overflow:hidden}
-.plan-box::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(rgba(255,91,31,.35),transparent 70%)}
-.toggle{display:inline-flex;background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:22px}
-.toggle button{min-height:40px;padding:0 16px;border:0;border-radius:6px;background:none;color:var(--steel);font:600 15px var(--sub);cursor:pointer}
-.toggle button[aria-pressed=true]{background:var(--chalk);color:var(--anvil)}
-.big{font:400 clamp(48px,6vw,64px)/1 var(--h)}
-@media(max-width:760px){.club{grid-template-columns:minmax(0,1fr)}}.per{font:16px var(--m);color:var(--steel)}
-</style>
-<section class="band grid-bg" id="club">
-  <div class="wrap club">
-    <div>
-      <span class="plan">Forge Club · opens April 2027</span>
-      <h2>The whole workshop, every month.</h2>
-      <p class="lead">One membership for coaches who want a steady supply of plans, not a one-off download.</p>
-      <ul class="ticks">
-        <li>Every new template as it is released</li>
-        <li>A live tactics session every month</li>
-        <li>The members-only WhatsApp community</li>
-        <li>20% off Forge Coaching</li>
-      </ul>
-    </div>
-    <div class="plan-box">
-      <div class="toggle" role="group" aria-label="Billing"><button type="button" aria-pressed="true" data-bill="m">Monthly</button><button type="button" aria-pressed="false" data-bill="y">Yearly</button></div>
-      <div><span class="big" id="clubP">$5.49</span> <span class="per" id="clubPer">a month</span></div>
-      <p class="muted" id="clubNote" style="margin:12px 0 22px">Cancel any time.</p>
-      <a class="btn" href="#free" style="width:100%">Join the waiting list</a>
-    </div>
-  </div>
-</section>
-
-<style>
 .coach-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px)}
 .rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -303,7 +264,7 @@ body .count .when{background:none;border:0;box-shadow:none}
 .offer p{margin:0}
 @media(max-width:800px){.coach-in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band deep" id="coaching">
+<section class="band grid-bg" id="coaching">
   <div class="wrap coach-in">
     <div>
       <span class="plan">Forge Coaching</span>
@@ -322,7 +283,7 @@ body .count .when{background:none;border:0;box-shadow:none}
 .who span{display:block;font:600 13px var(--m);color:var(--molten);margin-bottom:10px}
 @media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.who{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band grid-bg">
+<section class="band deep">
   <div class="wrap">
     <h2>Built for every level of the game.</h2>
     <p class="lead muted">From school fields to the semi-pro leagues, anywhere in the world.</p>
@@ -332,6 +293,23 @@ body .count .when{background:none;border:0;box-shadow:none}
       <div><span>Schools and academies</span><h3>One approach, every team</h3><p>Workshops for your coaching staff and a shared way of planning.</p></div>
       <div><span>Local leagues to the Champions League</span><h3>Fans and aspiring analysts</h3><p>Understand why games are won. Coachbooks and weekly breakdowns.</p></div>
     </div>
+  </div>
+</section>
+
+<style>
+.post a{text-decoration:none;display:block}.post img{width:100%;border-radius:8px;margin-bottom:18px}.post p{margin:0}.post a:hover h3{color:var(--molten)}
+</style>
+<section class="band grid-bg" id="blog">
+  <div class="wrap">
+    <span class="plan">The blog</span>
+    <h2>Ideas you can coach this week.</h2>
+    <p class="lead muted">Free articles on tactics, training and set pieces.</p>
+    <div class="cards">
+      <article class="card post"><a href="/blog/build-from-the-back-with-a-back-three"><img src="assets/blog/back-three.svg" alt="" width="640" height="400" loading="lazy"><span class="plan">Build-up · 2 min read</span><h3>How to build from the back with a back three</h3></a><p>Count how many players press you, then build with one more. Four simple bases for playing out with three centre-backs, and when to go long instead.</p></article>
+      <article class="card post"><a href="/blog/plan-your-training-week"><img src="assets/blog/training-week.svg" alt="" width="640" height="400" loading="lazy"><span class="plan">Training · 2 min read</span><h3>How to plan a training week around match day</h3></a><p>Which days should be hard, which should be light, and what to keep if your team only trains twice. A simple training week for football coaches.</p></article>
+      <article class="card post"><a href="/blog/zonal-or-man-marking-at-corners"><img src="assets/blog/defend-corners.svg" alt="" width="640" height="400" loading="lazy"><span class="plan">Set pieces · 2 min read</span><h3>Zonal or man-marking: how to defend corners</h3></a><p>Zonal, man-marking or a mix of both? How each way of defending corners works, where it breaks, and a quick test to choose the right one for your team.</p></article>
+    </div>
+    <a class="btn ghost" href="/blog" style="margin-top:28px">See all articles</a>
   </div>
 </section>
 
@@ -470,9 +448,9 @@ details p{color:#D9D5CC;margin:0 0 18px}
       <p class="tagl">Read the game. <span>Forge the plan.</span></p>
       <p class="muted" style="font-size:15px">Tactical coachbooks, coaching templates and analysis for any coach, anywhere. #StrategyForge #ForgeThePlan</p>
     </div>
-    <div><h4>Shop</h4><ul><li><a href="#coachbooks">Forge Coachbooks</a></li><li><a href="#templates">Forge Templates</a></li><li><a href="#club">Forge Club</a></li><li><a href="#free">Free starter pack</a></li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="#coachbooks">Forge Coachbooks</a></li><li><a href="#templates">Forge Templates</a></li><li><a href="#free">Free starter pack</a></li></ul></div>
     <div><h4>Coaching</h4><ul><li><a href="#coaching">1-on-1 calls</a></li><li><a href="#coaching">Opposition reports</a></li><li><a href="#coaching">Workshops</a></li><li><a href="#contact">Club licences</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="#story">Our story</a></li><li><a href="#contact">Partnerships</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#story">Our story</a></li><li><a href="/blog">Blog</a></li><li><a href="#contact">Partnerships</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
   <div class="legal"><span>© 2026 StrategyForge Football. All rights reserved.</span><span>Prices in US dollars (USD).</span></div>
 </footer>
@@ -517,12 +495,6 @@ const tick=()=>{const ms=launch-Date.now();
  if(ms<=0){$("#count").innerHTML='<p class="when" style="max-width:none;color:var(--molten)">We\'re live. Browse the coachbooks below.</p>';return clearInterval(cd)}
  const m=Math.floor(ms/6e4);put($('[data-u=d]'),Math.floor(m/1440));put($('[data-u=h]'),String(Math.floor(m/60)%24).padStart(2,"0"));put($('[data-u=m]'),String(m%60).padStart(2,"0"))};
 const cd=setInterval(tick,15000);tick();
-
-/* club billing toggle */
-document.querySelectorAll("[data-bill]").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll("[data-bill]").forEach(x=>x.setAttribute("aria-pressed",x===b));
- const y=b.dataset.bill==="y";put($("#clubP"),y?"$54.90":"$5.49");$("#clubPer").textContent=y?"a year":"a month";
- $("#clubNote").textContent=y?"Two months free compared with paying monthly.":"Cancel any time."}));
 
 /* menu */
 const menu=$("#menu"),links=$("#links");
@@ -591,14 +563,14 @@ if(!calm&&"IntersectionObserver" in window){
  const rv=(el,i=0)=>{el.classList.add("rv");el.style.setProperty("--d",i*.08+"s");seen.observe(el)};
  all(".flow,.cards,.rows,.who,.vals").forEach(g=>[...g.children].forEach((c,i)=>rv(c,i%4)));
  all(".faq details").forEach(c=>rv(c));
- all(".band:not(.hero) :is(.plan,h2,.lead,.ticks,.pillars,.plan-box,.form,.offer,.direct),.foot-in").forEach(c=>rv(c));
+ all(".band:not(.hero) :is(.plan,h2,.lead,.pillars,.form,.offer,.direct),.foot-in").forEach(c=>rv(c));
  const box=document.createElement("div");box.className="sparks";box.setAttribute("aria-hidden","true");
  box.innerHTML=Array.from({length:mouse?16:9},()=>{const r=Math.random;return `<i style="left:${(r()*100).toFixed(1)}%;--s:${(2+r()*3).toFixed(1)}px;--t:${(9+r()*9).toFixed(1)}s;--w:-${(r()*16).toFixed(1)}s;--x:${(r()*120-60).toFixed(0)}px"></i>`}).join("");
  const hero=document.querySelector(".hero");hero.prepend(box);
  new IntersectionObserver(es=>box.classList.toggle("off",!es[0].isIntersecting)).observe(hero);
 }
 if(mouse){
- all(".card,.plan-box,.form,.who div,.vals div,.pillars>div").forEach(el=>{el.classList.add("sheen");
+ all(".card,.form,.who div,.vals div,.pillars>div").forEach(el=>{el.classList.add("sheen");
   el.addEventListener("pointermove",e=>{const b=el.getBoundingClientRect();el.style.setProperty("--mx",e.clientX-b.left+"px");el.style.setProperty("--my",e.clientY-b.top+"px")})});
 }
 if("IntersectionObserver" in window){
