@@ -18,11 +18,15 @@ const EARLIER = ["7c6307de43bc1b01f2425aba595e0079399148fa0b2461b54bc86823847145
 const paid = b => ({ folder: "SFF paid books", subject: `SFF paid book: ${b.name}`, label: "Paid book", file: b.file, sha: b.sha });
 const print = pdf => createHash("sha256").update(pdf).digest("hex");
 
-/* Looks for one book in one folder, and returns the PDF only if it is exactly the expected file. */
+/* Looks for one book in one folder, and returns the PDF only if it is exactly the expected file.
+   The mail server's search can't find names like "1-4-3-3", so it looks for the words before the colon and the full subject is compared here. */
 const find = async (box, folder, subject, sha) => {
   const lock = await box.getMailboxLock(folder, { readOnly: true });
   try {
-    for (const uid of (await box.search({ subject }, { uid: true }) || []).slice(-3).reverse()) {
+    const near = await box.search({ subject: subject.split(":")[0] }, { uid: true }) || [], uids = [];
+    if (near.length) for await (const m of box.fetch(near, { envelope: true }, { uid: true }))
+      if ((m.envelope.subject || "").toLowerCase().includes(subject.toLowerCase())) uids.push(m.uid);
+    for (const uid of uids.sort((a, b) => a - b).slice(-3).reverse()) {
       const m = await box.fetchOne(uid, { source: true }, { uid: true });
       const pdf = m && (await simpleParser(m.source)).attachments.map(a => a.content).find(c => print(c) === sha);
       if (pdf) return pdf;

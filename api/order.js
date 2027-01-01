@@ -19,8 +19,12 @@ const note = async (box, subject, text) => {
 const notes = async (box, reference) => {
   const lock = await box.getMailboxLock(FOLDER);
   try {
-    const found = [], uids = await box.search({ subject: reference }, { uid: true });
-    if (uids && uids.length) for await (const m of box.fetch(uids, { envelope: true, internalDate: true }, { uid: true }))
+    /* The last few days are read in full as well, because the mail server's search can miss subjects. */
+    const found = [], uids = [...new Set([
+      ...await box.search({ subject: reference }, { uid: true }) || [],
+      ...await box.search({ since: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000) }, { uid: true }) || [],
+    ])];
+    if (uids.length) for await (const m of box.fetch(uids, { envelope: true, internalDate: true }, { uid: true })) if ((m.envelope.subject || "").includes(reference))
       found.push({ uid: m.uid, subject: m.envelope.subject || "", at: +new Date(m.internalDate) });
     return found.sort((a, b) => a.uid - b.uid);
   } finally { lock.release(); }
