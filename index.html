@@ -365,7 +365,8 @@ body .count .when{background:none;border:0;box-shadow:none}
     <form class="form" id="signup" novalidate>
       <h3>Send me the free pack</h3>
       <p class="muted" style="font-size:15px">Sign up and we'll email you The 3-4-3 as a PDF straight away. Unsubscribe whenever you like.</p>
-      <div class="f"><label for="s-name">First name</label><input id="s-name" name="name" autocomplete="given-name"></div>
+      <div class="f"><label for="s-name">Name and surname</label><input id="s-name" name="name" autocomplete="name" maxlength="100" required></div>
+      <div class="f"><label for="s-club">Club, school or team</label><input id="s-club" name="club" autocomplete="organization" placeholder="No club? Write None" maxlength="100" required></div>
       <div class="f"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" placeholder="you@club.com" required></div>
       <div class="f"><label for="s-phone">Cellphone number, with country code</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 7700 900123" maxlength="40" required></div>
       <div class="f"><label for="s-role">I coach</label><select id="s-role" name="role"><option>A school team</option><option>A grassroots or junior club</option><option>An amateur or semi-pro side</option><option>I'm a fan or aspiring analyst</option><option>I'm a player</option></select></div>
@@ -534,11 +535,13 @@ document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const okPhone=v=>/^\+?[\d\s().-]+$/.test(v)&&/^\d{7,15}$/.test(v.replace(/\D/g,""));
 $("#signup").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#s-msg");if(btn.disabled)return;
- const email=$("#s-email").value.trim(),phone=$("#s-phone").value.trim();
+ const name=$("#s-name").value.trim(),club=$("#s-club").value.trim(),email=$("#s-email").value.trim(),phone=$("#s-phone").value.trim();
+ if(!name){out.textContent="Please enter your name.";return}
+ if(!club){out.textContent="Please enter your club, school or team. If you don't have one, write None.";return}
  if(!okEmail(email)){out.textContent="Please enter a valid email address.";return}
  if(!okPhone(phone)){out.textContent="Please enter a valid cellphone number, with your country code.";return}
  btn.disabled=true;out.textContent="Sending your ebook...";let ok=false,sent=false;
- try{const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("#s-name").value,email,phone,role:$("#s-role").value,website:$("#s-website").value})});const d=await r.json();ok=r.ok&&d.ok===true;sent=d.delivered!==false}catch{}
+ try{const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,club,email,phone,role:$("#s-role").value,website:$("#s-website").value})});const d=await r.json();ok=r.ok&&d.ok===true;sent=d.delivered!==false}catch{}
  btn.disabled=false;if(ok)f.reset();
  out.textContent=ok?sent?"You're signed up. The 3-4-3 is on its way to your inbox. If you don't see it in a few minutes, check your spam folder.":"You're signed up, but the ebook email didn't send. We'll send it to you ourselves.":"Sorry, your sign-up didn't go through. Please email info@strategyforgefootball.com and we'll add you."});
 $("#enquiry").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#c-out");if(btn.disabled)return;

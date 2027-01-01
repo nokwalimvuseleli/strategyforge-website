@@ -20,7 +20,8 @@ const tooMany = ip => {
 };
 
 /* Wraps one form. read(body) returns null when the details are not valid, or else the emails to send:
-   owner(delivered) is the email to the info@ mailbox, and visitor, if given, is sent to the person first.
+   owner(delivered, saved) is the email to the info@ mailbox, and visitor, if given, is sent to the person first.
+   save, if given, stores the details while the visitor email is sent, and its result is passed on as saved.
    A failed visitor email never loses the sign-up: the owner is still told, with delivered set to false. */
 module.exports = { okEmail, line, handler: (form, read) => async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -52,13 +53,16 @@ module.exports = { okEmail, line, handler: (form, read) => async (req, res) => {
     auth: { user: MAILBOX, pass: process.env.MAIL_PASSWORD },
     connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 8000,
   });
-  let delivered = false;
-  if (mails.visitor) try {
-    await post.sendMail({ from: { name: "StrategyForge Football", address: MAILBOX }, ...mails.visitor });
-    delivered = true;
-  } catch (e) { failed(e); }
+  const send = async () => {
+    if (!mails.visitor) return false;
+    try {
+      await post.sendMail({ from: { name: "StrategyForge Football", address: MAILBOX }, ...mails.visitor });
+      return true;
+    } catch (e) { failed(e); return false; }
+  };
+  const [delivered, saved] = await Promise.all([send(), mails.save ? mails.save() : null]);
   try {
-    await post.sendMail({ from: { name: "StrategyForge website", address: MAILBOX }, to: MAILBOX, ...mails.owner(delivered) });
+    await post.sendMail({ from: { name: "StrategyForge website", address: MAILBOX }, to: MAILBOX, ...mails.owner(delivered, saved) });
   } catch (e) {
     failed(e);
     if (!delivered) return res.status(502).json({ ok: false, error: e.code === "EAUTH" ? "mailbox_login" : "mail_server" });
