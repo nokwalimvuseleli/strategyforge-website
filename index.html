@@ -453,13 +453,13 @@ body .count .when{background:none;border:0;box-shadow:none}
   <div class="wrap free">
     <div>
       <span class="plan">Free · sign up now</span>
-      <h2>The 3-4-3 ebook.</h2>
+      <h2>The 3-4-3 Coachbook.</h2>
       <p class="lead">How the back three builds, the wing-backs stretch and the 5-2-3 presses. 48 pages, 36 tactics boards and 20 training sessions, free when you sign up. Then one breakdown, one drill and one useful idea every Friday in Forge Notes.</p>
       <img class="shape" src="/assets/ebooks/3-4-3-pitch.jpg" width="880" height="784" loading="lazy" decoding="async" alt="The pitch from the 3-4-3 Coachbook cover: goalkeeper 1, back three 6, 5 and 4, midfield four 3, 14, 8 and 2, front three 11, 9 and 7, joined by passing lines">
     </div>
     <form class="form" id="signup" novalidate>
       <h3>Send me the free pack</h3>
-      <p class="muted" style="font-size:15px">Sign up and we'll email you The 3-4-3 as a PDF straight away. Unsubscribe whenever you like.</p>
+      <p class="muted" style="font-size:15px">Sign up and we'll email you The 3-4-3 Coachbook as a PDF straight away. Unsubscribe whenever you like.</p>
       <div class="f"><label for="s-name">Name and surname</label><input id="s-name" name="name" autocomplete="name" maxlength="100" required></div>
       <div class="f"><label for="s-club">Club, school or team</label><input id="s-club" name="club" autocomplete="organization" placeholder="No club? Write None" maxlength="100" required></div>
       <div class="f"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" placeholder="you@club.com" required></div>
@@ -651,7 +651,7 @@ $("#signup").addEventListener("submit",async e=>{e.preventDefault();const f=e.ta
  btn.disabled=true;out.textContent="Sending your ebook...";let ok=false,sent=false;
  try{const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,club,email,phone,role:$("#s-role").value,website:$("#s-website").value})});const d=await r.json();ok=r.ok&&d.ok===true;sent=d.delivered!==false}catch{}
  btn.disabled=false;if(ok)f.reset();
- out.textContent=ok?sent?"You're signed up. The 3-4-3 is on its way to your inbox. If you don't see it in a few minutes, check your spam folder.":"You're signed up, but the ebook email didn't send. We'll send it to you ourselves.":"Sorry, your sign-up didn't go through. Please email info@strategyforgefootball.com and we'll add you."});
+ out.textContent=ok?sent?"You're signed up. The 3-4-3 Coachbook is on its way to your inbox. If you don't see it in a few minutes, check your spam folder.":"You're signed up, but the ebook email didn't send. We'll send it to you ourselves.":"Sorry, your sign-up didn't go through. Please email info@strategyforgefootball.com and we'll add you."});
 $("#enquiry").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#c-out");if(btn.disabled)return;
  if(!$("#c-name").value.trim()||!okEmail($("#c-email").value.trim())||!$("#c-msg").value.trim()){$("#c-out").textContent="Please fill in your name, email and message.";return}
  btn.disabled=true;out.textContent="Sending...";let ok=false;
