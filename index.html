@@ -171,7 +171,7 @@ body .count .when{background:none;border:0;box-shadow:none}
       <p class="lead">StrategyForge Football turns real matches into plans, drills and templates you can use this week. Pro-club methods, explained so you can run them on Tuesday, wherever you coach.</p>
       <div class="count" id="count" aria-live="polite">
         <div><b data-u="d">--</b><span>days</span></div><div><b data-u="h">--</b><span>hours</span></div><div><b data-u="m">--</b><span>min</span></div>
-        <p class="when" id="when">until the free pack goes live.</p>
+        <p class="when" id="when">until launch day.</p>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#free">Get the free starter pack</a><a class="btn ghost" href="#playbooks">See the playbooks</a></div>
     </div>
@@ -236,7 +236,7 @@ body .count .when{background:none;border:0;box-shadow:none}
   <div class="wrap" id="ebooks">
     <span class="plan">Forge Playbooks</span>
     <h2>Ebooks, $9 each.</h2>
-    <p class="lead muted">Twelve StrategyForge Playbooks on formations, build-up, set pieces and training. Each one is a PDF with tactics boards and session plans.</p>
+    <p class="lead muted">Eleven StrategyForge Playbooks on formations, build-up, set pieces and training. Each one is a PDF with tactics boards and session plans.</p>
     <div class="cards books" id="books"></div>
     <a class="btn" href="#contact" data-topic="other">Ask about an ebook</a>
   </div>
@@ -486,7 +486,6 @@ const books=[
  {n:"The 4-3-3 Blueprint",f:"4-3-3-blueprint",g:24,s:3},
  {n:"The 4-2-3-1",f:"4-2-3-1",g:48,s:20},
  {n:"The 4-4-2",f:"4-4-2",g:50,s:20},
- {n:"The 3-4-3",f:"3-4-3",g:48,s:20},
  {n:"The 4-2-2-2",f:"4-2-2-2",g:48,s:20},
  {n:"The 3-5-2",f:"3-5-2",g:50,s:20},
  {n:"The 4-3-2-1",f:"4-3-2-1",g:48,s:20},
@@ -510,7 +509,7 @@ const launch=new Date("2027-01-11T22:00:00Z");
 /* change a figure, and animate it only when it really changes */
 const put=(el,v)=>{v=String(v);if(el.textContent===v)return;el.textContent=v;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")};
 const tick=()=>{const ms=launch-Date.now();
- if(ms<=0){$("#count").innerHTML='<p class="when" style="max-width:none;color:var(--molten)">We\'re live. The free pack is out now.</p>';return clearInterval(cd)}
+ if(ms<=0){$("#count").innerHTML='<p class="when" style="max-width:none;color:var(--molten)">We\'re live. Browse the playbooks below.</p>';return clearInterval(cd)}
  const m=Math.floor(ms/6e4);put($('[data-u=d]'),Math.floor(m/1440));put($('[data-u=h]'),String(Math.floor(m/60)%24).padStart(2,"0"));put($('[data-u=m]'),String(m%60).padStart(2,"0"))};
 const cd=setInterval(tick,15000);tick();
 
