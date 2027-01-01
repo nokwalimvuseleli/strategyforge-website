@@ -1,5 +1,6 @@
 {
   "functions": {
-    "api/signup.js": { "includeFiles": "api/_files/**" }
+    "api/signup.js": { "includeFiles": "api/_files/**" },
+    "api/book-setup.js": { "includeFiles": "api/_files/**" }
   }
 }
