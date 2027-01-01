@@ -6,7 +6,7 @@ const { createHmac, randomBytes, timingSafeEqual } = require("crypto");
 
 const SITE = "https://www.strategyforgefootball.com";
 
-const PRICE_CENTS = 899;
+const PRICE_CENTS = 499;
 const usd = count => (PRICE_CENTS * count / 100).toFixed(2);
 /* sha is the fingerprint of the exact PDF that is sent. See _book.js for how to replace a book. */
 const BOOKS = {
