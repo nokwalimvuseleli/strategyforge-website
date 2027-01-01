@@ -17,9 +17,9 @@ module.exports = handler("contact", b => {
   if (!name || !okEmail(email) || !message || message.length > 5000)
     return null;
 
-  return {
+  return { owner: () => ({
     replyTo: { name, address: email },
     subject: `Website enquiry: ${topic} (${name})`,
     text: `Name: ${name}\nEmail: ${email}\nAbout: ${topic}\nClub, school or organisation: ${org || "Not given"}\n\n${message}\n\n--\nSent from the contact form on strategyforgefootball.com. Reply to this email to answer ${name}.`,
-  };
+  }) };
 });

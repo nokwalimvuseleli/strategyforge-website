@@ -1,4 +1,5 @@
 /* Shared by the website forms: emails each one to the info@ mailbox, sent from that same mailbox.
+   A form can also send an email to the person who filled it in.
    Needs one environment variable, MAIL_PASSWORD (the info@ mailbox password). Never put it in this repository.
    The leading underscore keeps this file from becoming a public address of its own. */
 const nodemailer = require("nodemailer");
@@ -18,7 +19,9 @@ const tooMany = ip => {
   return hits.length > MAX;
 };
 
-/* Wraps one form. read(body) returns the email to send, or null when the details are not valid. */
+/* Wraps one form. read(body) returns null when the details are not valid, or else the emails to send:
+   owner(delivered) is the email to the info@ mailbox, and visitor, if given, is sent to the person first.
+   A failed visitor email never loses the sign-up: the owner is still told, with delivered set to false. */
 module.exports = { okEmail, line, handler: (form, read) => async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
@@ -33,8 +36,8 @@ module.exports = { okEmail, line, handler: (form, read) => async (req, res) => {
   /* Hidden field: people never see it, bots fill it in. */
   if (b.website) return res.status(200).json({ ok: true });
 
-  const mail = read(b);
-  if (!mail) return res.status(400).json({ ok: false, error: "invalid" });
+  const mails = read(b);
+  if (!mails) return res.status(400).json({ ok: false, error: "invalid" });
 
   if (!process.env.MAIL_PASSWORD) {
     console.error(`${form}: MAIL_PASSWORD is not set`);
@@ -43,19 +46,22 @@ module.exports = { okEmail, line, handler: (form, read) => async (req, res) => {
   if (tooMany(String(req.headers["x-forwarded-for"] || "").split(",")[0].trim()))
     return res.status(429).json({ ok: false, error: "busy" });
 
+  const failed = e => console.error(`${form}: send failed`, e.code || "", e.responseCode || "");
+  const post = nodemailer.createTransport({
+    host: "mail.spacemail.com", port: 465, secure: true,
+    auth: { user: MAILBOX, pass: process.env.MAIL_PASSWORD },
+    connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 8000,
+  });
+  let delivered = false;
+  if (mails.visitor) try {
+    await post.sendMail({ from: { name: "StrategyForge Football", address: MAILBOX }, ...mails.visitor });
+    delivered = true;
+  } catch (e) { failed(e); }
   try {
-    await nodemailer.createTransport({
-      host: "mail.spacemail.com", port: 465, secure: true,
-      auth: { user: MAILBOX, pass: process.env.MAIL_PASSWORD },
-      connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 8000,
-    }).sendMail({
-      from: { name: "StrategyForge website", address: MAILBOX },
-      to: MAILBOX,
-      ...mail,
-    });
-    return res.status(200).json({ ok: true });
+    await post.sendMail({ from: { name: "StrategyForge website", address: MAILBOX }, to: MAILBOX, ...mails.owner(delivered) });
   } catch (e) {
-    console.error(`${form}: send failed`, e.code || "", e.responseCode || "");
-    return res.status(502).json({ ok: false, error: e.code === "EAUTH" ? "mailbox_login" : "mail_server" });
+    failed(e);
+    if (!delivered) return res.status(502).json({ ok: false, error: e.code === "EAUTH" ? "mailbox_login" : "mail_server" });
   }
+  return res.status(200).json(mails.visitor ? { ok: true, delivered } : { ok: true });
 } };

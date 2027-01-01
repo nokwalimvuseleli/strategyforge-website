@@ -219,7 +219,7 @@ body .count .when{background:none;border:0;box-shadow:none}
     </div>
     <div class="flow">
       <div><b>Watch</b><p>Free tactical breakdowns every week on TikTok, Instagram, X, Facebook and YouTube.</p></div>
-      <div><b>Grab the pack</b><p>The free 4-Week Pressing Starter Pack: four sessions with diagrams and coaching points.</p></div>
+      <div><b>Grab the pack</b><p>The 3-4-3, our free ebook: 48 pages, 36 tactics boards and 20 training sessions.</p></div>
       <div><b>Coach it</b><p>Playbooks and templates that turn a Saturday match into Tuesday's session.</p></div>
       <div><b>Go further</b><p>Forge Club for the whole library, or Forge Coaching for your team and your opponents.</p></div>
     </div>
@@ -373,8 +373,8 @@ body .count .when{background:none;border:0;box-shadow:none}
   <div class="wrap free">
     <div>
       <span class="plan">Free · sign up now</span>
-      <h2>The 4-Week Pressing Starter Pack.</h2>
-      <p class="lead">Four session plans with diagrams and coaching points, free when you sign up. Then one breakdown, one drill and one useful idea every Friday in Forge Notes.</p>
+      <h2>The 3-4-3 ebook.</h2>
+      <p class="lead">How the back three builds, the wing-backs stretch and the 5-2-3 presses. 48 pages, 36 tactics boards and 20 training sessions, free when you sign up. Then one breakdown, one drill and one useful idea every Friday in Forge Notes.</p>
       <div class="week">
         <div><b>Monday</b><span>Match breakdown: one key pattern from the weekend</span></div>
         <div><b>Tuesday</b><span>Drill of the week on the WhatsApp channel</span></div>
@@ -384,7 +384,7 @@ body .count .when{background:none;border:0;box-shadow:none}
     </div>
     <form class="form" id="signup" novalidate>
       <h3>Send me the free pack</h3>
-      <p class="muted" style="font-size:15px">Sign up now and we'll email it the moment it goes live. Unsubscribe whenever you like.</p>
+      <p class="muted" style="font-size:15px">Sign up and we'll email you The 3-4-3 as a PDF straight away. Unsubscribe whenever you like.</p>
       <div class="f"><label for="s-name">First name</label><input id="s-name" name="name" autocomplete="given-name"></div>
       <div class="f"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" placeholder="you@club.com" required></div>
       <div class="f"><label for="s-phone">Cellphone number, with country code</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 7700 900123" maxlength="40" required></div>
@@ -551,17 +551,17 @@ menu.addEventListener("click",()=>{const o=links.classList.toggle("open");menu.s
 links.addEventListener("click",e=>{if(e.target.tagName==="A"){links.classList.remove("open");menu.setAttribute("aria-expanded",false)}});
 document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",()=>{$("#c-topic").value=a.dataset.topic}));
 
-/* forms: the contact form emails info@ through /api/contact; the free pack sign-up does the same through /api/signup */
+/* forms: the contact form emails info@ through /api/contact; the free pack sign-up goes through /api/signup, which also emails the ebook */
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const okPhone=v=>/^\+?[\d\s().-]+$/.test(v)&&/^\d{7,15}$/.test(v.replace(/\D/g,""));
 $("#signup").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#s-msg");if(btn.disabled)return;
  const email=$("#s-email").value.trim(),phone=$("#s-phone").value.trim();
  if(!okEmail(email)){out.textContent="Please enter a valid email address.";return}
  if(!okPhone(phone)){out.textContent="Please enter a valid cellphone number, with your country code.";return}
- btn.disabled=true;out.textContent="Signing you up...";let ok=false;
- try{const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("#s-name").value,email,phone,role:$("#s-role").value,website:$("#s-website").value})});ok=r.ok&&(await r.json()).ok===true}catch{}
+ btn.disabled=true;out.textContent="Sending your ebook...";let ok=false,sent=false;
+ try{const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("#s-name").value,email,phone,role:$("#s-role").value,website:$("#s-website").value})});const d=await r.json();ok=r.ok&&d.ok===true;sent=d.delivered!==false}catch{}
  btn.disabled=false;if(ok)f.reset();
- out.textContent=ok?"You're signed up. We'll email you the free pack the moment it goes live.":"Sorry, your sign-up didn't go through. Please email info@strategyforgefootball.com and we'll add you."});
+ out.textContent=ok?sent?"You're signed up. The 3-4-3 is on its way to your inbox. If you don't see it in a few minutes, check your spam folder.":"You're signed up, but the ebook email didn't send. We'll send it to you ourselves.":"Sorry, your sign-up didn't go through. Please email info@strategyforgefootball.com and we'll add you."});
 $("#enquiry").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#c-out");if(btn.disabled)return;
  if(!$("#c-name").value.trim()||!okEmail($("#c-email").value.trim())||!$("#c-msg").value.trim()){$("#c-out").textContent="Please fill in your name, email and message.";return}
  btn.disabled=true;out.textContent="Sending...";let ok=false;
