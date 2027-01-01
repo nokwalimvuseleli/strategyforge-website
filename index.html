@@ -213,7 +213,7 @@ body .count .when{background:none;border:0;box-shadow:none}
     </div>
     <div class="flow">
       <div><b>Watch</b><p>Free tactical breakdowns every week on TikTok, Instagram, X and Facebook.</p></div>
-      <div><b>Grab the pack</b><p>The 3-4-3, our free ebook: 48 pages, 36 tactics boards and 20 training sessions.</p></div>
+      <div><b>Grab the pack</b><p>The 3-4-3 Coachbook, our free ebook: 48 pages, 36 tactics boards and 20 training sessions.</p></div>
       <div><b>Coach it</b><p>Coachbooks and templates that turn a Saturday match into Tuesday's session.</p></div>
       <div><b>Go further</b><p>Forge Coaching for your team and your opponents, from a 1-on-1 call to a full match plan.</p></div>
     </div>
@@ -380,9 +380,9 @@ body .count .when{background:none;border:0;box-shadow:none}
       <table class="sheet wk tool">
         <thead><tr><th scope="col">Use it for</th><th scope="col">Tool</th><th scope="col">What it gives you</th></tr></thead>
         <tbody>
-          <tr><td class="day">Game model</td><th scope="row"><a href="#ebooks">Tactical Periodisation</a></th><td>How to write your game model on one page, plus a week planner and 100 sessions</td></tr>
+          <tr><td class="day">Game model</td><th scope="row"><a href="#ebooks">Tactical Periodisation Coachbook</a></th><td>How to write your game model on one page, plus a week planner and 100 sessions</td></tr>
           <tr><td class="day">Game model</td><th scope="row"><a href="#ebooks">Formation Coachbooks</a></th><td>Tactics boards and sessions for the shape you choose, from the 4-3-3 to the 3-5-2</td></tr>
-          <tr><td class="day">Game model</td><th scope="row"><a href="#free">The 3-4-3</a></th><td>Our free ebook, with 36 tactics boards and 20 training sessions</td></tr>
+          <tr><td class="day">Game model</td><th scope="row"><a href="#free">The 3-4-3 Coachbook</a></th><td>Our free ebook, with 36 tactics boards and 20 training sessions</td></tr>
           <tr><td class="day">Workflow</td><th scope="row"><a href="#templates">Session Planner</a></th><td>One page for each training night. From February</td></tr>
           <tr><td class="day">Workflow</td><th scope="row"><a href="#templates">Drill Cards</a></th><td>Setup, coaching points and progressions to carry onto the pitch. From February</td></tr>
           <tr><td class="day">Review</td><th scope="row"><a href="#templates">Match Analysis Sheet</a></th><td>Track phases, key moments and patterns from your own footage. From February</td></tr>
@@ -615,19 +615,19 @@ const tpl=[
 $("#tpl").innerHTML=tpl.map(t=>`<article class="card"><svg viewBox="0 0 230 124" aria-hidden="true">${t.art}</svg><h3>${t.n}</h3><p>${t.d}</p><div class="foot"><span class="soon">PDF + Canva</span><b>${t.p}</b></div></article>`).join("");
 
 const books=[
- {n:"The 4-3-3 Blueprint",f:"4-3-3-blueprint",g:24,s:3},
- {n:"The 4-2-3-1",f:"4-2-3-1",g:48,s:20},
- {n:"The 4-4-2",f:"4-4-2",g:50,s:20},
- {n:"The 4-2-2-2",f:"4-2-2-2",g:48,s:20},
- {n:"The 3-5-2",f:"3-5-2",g:50,s:20},
- {n:"The 4-3-2-1",f:"4-3-2-1",g:48,s:20},
- {n:"The Set-Piece Coachbook",f:"set-piece-playbook",g:48,s:20},
- {n:"Tactical Periodisation",f:"tactical-periodisation",g:85,s:100},
- {n:"Modern Trends in Build-Up",f:"modern-trends-in-build-up",g:48,s:20},
- {n:"The 1-3-1-3-3",f:"1-3-1-3-3",g:78,s:20},
- {n:"The Positional Play Coachbook",f:"positional-play-playbook",g:55,s:10}
+ {n:"The 4-3-3 Coachbook",f:"4-3-3-coachbook",g:24,s:3},
+ {n:"The 4-2-3-1 Coachbook",f:"4-2-3-1-coachbook",g:48,s:20},
+ {n:"The 4-4-2 Coachbook",f:"4-4-2-coachbook",g:50,s:20},
+ {n:"The 4-2-2-2 Coachbook",f:"4-2-2-2-coachbook",g:48,s:20},
+ {n:"The 3-5-2 Coachbook",f:"3-5-2-coachbook",g:50,s:20},
+ {n:"The 4-3-2-1 Coachbook",f:"4-3-2-1-coachbook",g:48,s:20},
+ {n:"The Set-Piece Coachbook",f:"set-piece-coachbook",g:48,s:20},
+ {n:"Tactical Periodisation Coachbook",f:"tactical-periodisation-coachbook",g:85,s:100},
+ {n:"Modern Trends in Build-Up Coachbook",f:"modern-trends-in-build-up-coachbook",g:48,s:20},
+ {n:"The 1-3-1-3-3 Coachbook",f:"1-3-1-3-3-coachbook",g:78,s:20},
+ {n:"The Positional Play Coachbook",f:"positional-play-coachbook",g:55,s:10}
 ];
-$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$9</b></div></article>`).join("");
+$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n.replace(/\w+(-\w+)+/,"<span style='white-space:nowrap'>$&</span>")}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$9</b></div></article>`).join("");
 
 const coach=[
  {n:"1-on-1 video call",d:"60 minutes on your game model, your sessions or your analysis.",p:"$25"},
