@@ -56,6 +56,7 @@ const show=(h,p,n="")=>{$("h").textContent=h;$("p").textContent=p;$("n").textCon
 const help="Need help? Email info@strategyforgefootball.com"+(ref?` with your order number, ${ref}.`:".");
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
+ if(new URLSearchParams(location.search).has("unpaid"))return show("The payment didn't go through.","No books have been sent. Your cart is saved, so you can go back and try again.",help);
  if(!ref)return show("No order here.","This page opens after you buy a Coachbook.",help);
  for(let i=0;i<20;i++){
   if(i)await wait(5000);
