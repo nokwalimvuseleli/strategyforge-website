@@ -339,9 +339,9 @@ body .count .when{background:none;border:0;box-shadow:none}
 .form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
 .form label{display:block;font:600 15px var(--sub);margin:0 0 6px}.form .f{margin-bottom:16px}
 .msg{margin:14px 0 0;font-size:15px;color:var(--molten);min-height:1.5em}
-.week{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--line)}
-.week div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-.week b{font:600 15px var(--m);color:var(--molten)}
+.shape{display:block;width:100%;max-width:380px;height:auto;margin-top:26px;border-radius:12px;border:1px solid var(--edge);box-shadow:0 30px 60px -30px #000}
+.shape .nums{font:400 15px var(--h);fill:#fff;text-anchor:middle}
+@media(max-width:820px){.shape{max-width:300px;margin-inline:auto}}
 @media(max-width:820px){.free{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band warm" id="free">
@@ -350,12 +350,17 @@ body .count .when{background:none;border:0;box-shadow:none}
       <span class="plan">Free · sign up now</span>
       <h2>The 3-4-3 ebook.</h2>
       <p class="lead">How the back three builds, the wing-backs stretch and the 5-2-3 presses. 48 pages, 36 tactics boards and 20 training sessions, free when you sign up. Then one breakdown, one drill and one useful idea every Friday in Forge Notes.</p>
-      <div class="week">
-        <div><b>Monday</b><span>Match breakdown: one key pattern from the weekend</span></div>
-        <div><b>Tuesday</b><span>Drill of the week on the WhatsApp channel</span></div>
-        <div><b>Wednesday</b><span>Drill video with diagram and coaching points</span></div>
-        <div><b>Friday</b><span>Forge Notes email and the coaching question</span></div>
-      </div>
+      <svg class="shape" viewBox="16 0 563.3 842" role="img" aria-labelledby="shape-t">
+        <title id="shape-t">The 3-4-3 from the ebook cover: goalkeeper 1, back three 6, 5 and 4, midfield four 3, 14, 8 and 2, front three 11, 9 and 7, joined by passing lines on a full pitch</title>
+        <defs><radialGradient id="halo"><stop offset=".4" stop-color="#F5B700" stop-opacity=".45"/><stop offset="1" stop-color="#F5B700" stop-opacity="0"/></radialGradient></defs>
+        <path fill="#0D2A20" d="M0 0h595.3v842H0z"/><path fill="#0F6B43" opacity=".2" d="M0 0h595.3v52.6H0zM0 105.2h595.3v52.6H0zM0 210.4h595.3v52.6H0zM0 315.6h595.3v52.6H0zM0 420.8h595.3v52.6H0zM0 526h595.3v52.6H0zM0 631.2h595.3v52.6H0zM0 736.4h595.3v52.6H0z"/><path fill="#12804F" opacity=".42" d="M0 52.6h595.3v52.6H0zM0 157.8h595.3v52.6H0zM0 263h595.3v52.6H0zM0 368.2h595.3v52.6H0zM0 473.4h595.3v52.6H0zM0 578.6h595.3v52.6H0zM0 683.8h595.3v52.6H0zM0 789h595.3v52.6H0z"/>
+        <g fill="none" stroke="#F4F4EF" stroke-width="1.4" opacity=".78"><path d="M32.4 11.4h530.5v819.1H32.4zM32.4 420.9h530.5M140.4 830.5V701.8h314.5v128.7M226.2 830.5v-42.9h142.9v42.9M140.4 11.4v128.7h314.5V11.4M226.2 11.4v42.9h142.9V11.4M240.6 701.8a71.4 71.4 0 0 1 114.1 0M240.6 140.1a71.4 71.4 0 0 0 114.1 0M32.4 18.8a7.4 7.4 0 0 0 7.4-7.4M555.5 11.4a7.4 7.4 0 0 0 7.4 7.4M562.9 823.1a7.4 7.4 0 0 0-7.4 7.4M39.8 830.5a7.4 7.4 0 0 0-7.4-7.4"/><circle cx="297.6" cy="420.9" r="71.4"/></g>
+        <g fill="#F4F4EF"><circle cx="297.6" cy="744.7" r="1.9"/><circle cx="297.6" cy="97.2" r="1.9"/></g>
+        <path fill="none" stroke="#F5B700" stroke-width="1.2" opacity=".75" d="M297.6 791.5L172.8 674.5M297.6 791.5L297.6 697.9M297.6 791.5L422.4 674.5M172.8 674.5L297.6 697.9M297.6 697.9L422.4 674.5M172.8 674.5L79.2 518.5M422.4 674.5L516.1 518.5M172.8 674.5L235.2 541.9M422.4 674.5L360.1 541.9M297.6 697.9L235.2 541.9M297.6 697.9L360.1 541.9M235.2 541.9L360.1 541.9M79.2 518.5L235.2 541.9M516.1 518.5L360.1 541.9M79.2 518.5L141.6 346.8M516.1 518.5L453.6 346.8M235.2 541.9L141.6 346.8M360.1 541.9L453.6 346.8M141.6 346.8L297.6 261M453.6 346.8L297.6 261M235.2 541.9L297.6 261M360.1 541.9L297.6 261"/>
+        <circle cx="297.6" cy="420.9" r="9" fill="#fff"/><path fill="#0B1726" stroke="#0B1726" stroke-width=".9" d="M297.6 416.6l4.1 3-1.5 4.8h-5.1l-1.6-4.8zM297.6 416.6v-4.7M301.7 419.6l4.6-1.5M293.5 419.6l-4.5-1.5M300.2 424.4l2.8 3.7M295.1 424.4l-2.8 3.7"/>
+        <g fill="url(#halo)"><circle cx="297.6" cy="791.5" r="27"/><circle cx="172.8" cy="674.5" r="27"/><circle cx="297.6" cy="697.9" r="27"/><circle cx="422.4" cy="674.5" r="27"/><circle cx="79.2" cy="518.5" r="27"/><circle cx="235.2" cy="541.9" r="27"/><circle cx="360.1" cy="541.9" r="27"/><circle cx="516.1" cy="518.5" r="27"/><circle cx="141.6" cy="346.8" r="27"/><circle cx="297.6" cy="261" r="27"/><circle cx="453.6" cy="346.8" r="27"/></g><g fill="#0B1726" stroke="#F5B700" stroke-width="2.4"><circle cx="297.6" cy="791.5" r="14"/><circle cx="172.8" cy="674.5" r="14"/><circle cx="297.6" cy="697.9" r="14"/><circle cx="422.4" cy="674.5" r="14"/><circle cx="79.2" cy="518.5" r="14"/><circle cx="235.2" cy="541.9" r="14"/><circle cx="360.1" cy="541.9" r="14"/><circle cx="516.1" cy="518.5" r="14"/><circle cx="141.6" cy="346.8" r="14"/><circle cx="297.6" cy="261" r="14"/><circle cx="453.6" cy="346.8" r="14"/></g>
+        <g class="nums" transform="translate(0 .7)"><text x="297.6" y="796.1">1</text><text x="172.8" y="679.1">6</text><text x="297.6" y="702.5">5</text><text x="422.4" y="679.1">4</text><text x="79.2" y="523.1">3</text><text x="235.2" y="546.5">14</text><text x="360.1" y="546.5">8</text><text x="516.1" y="523.1">2</text><text x="141.6" y="351.4">11</text><text x="297.6" y="265.6">9</text><text x="453.6" y="351.4">7</text></g>
+      </svg>
     </div>
     <form class="form" id="signup" novalidate>
       <h3>Send me the free pack</h3>
@@ -582,7 +587,7 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,mouse=matchMed
 if(!calm&&"IntersectionObserver" in window){
  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");seen.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
  const rv=(el,i=0)=>{el.classList.add("rv");el.style.setProperty("--d",i*.08+"s");seen.observe(el)};
- all(".flow,.cards,.rows,.who,.vals,.week").forEach(g=>[...g.children].forEach((c,i)=>rv(c,i%4)));
+ all(".flow,.cards,.rows,.who,.vals").forEach(g=>[...g.children].forEach((c,i)=>rv(c,i%4)));
  all(".faq details").forEach(c=>rv(c));
  all(".band:not(.hero) :is(.plan,h2,.lead,.ticks,.pillars,.plan-box,.form,.offer,.direct),.foot-in").forEach(c=>rv(c));
  const box=document.createElement("div");box.className="sparks";box.setAttribute("aria-hidden","true");
