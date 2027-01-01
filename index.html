@@ -215,7 +215,7 @@ body .count .when{background:none;border:0;box-shadow:none}
       <div><b>Watch</b><p>Free tactical breakdowns every week on TikTok, Instagram, X and Facebook.</p></div>
       <div><b>Grab the pack</b><p>The 3-4-3 Coachbook, our free ebook: 48 pages, 36 tactics boards and 20 training sessions.</p></div>
       <div><b>Coach it</b><p>Coachbooks and templates that turn a Saturday match into Tuesday's session.</p></div>
-      <div><b>Go further</b><p>Forge Coaching for your team and your opponents, from a 1-on-1 call to a full match plan.</p></div>
+      <div><b>Go further</b><p>Forge Coaching for your team and your opponents, from a full game model installation to a match plan.</p></div>
     </div>
   </div>
 </section>
@@ -401,8 +401,7 @@ body .count .when{background:none;border:0;box-shadow:none}
         <div>
           <h3>Work on it with us</h3>
           <p class="lead muted">For club coaches, schools and academies who want a second pair of eyes on their game model, their team or their next opponent.</p>
-          <div class="offer"><p><b>Launch offer:</b> three 1-on-1 slots at $19 in launch week.</p></div>
-          <a class="btn" href="#contact" style="margin-top:22px" data-topic="coaching">Book a call</a>
+          <a class="btn" href="#contact" style="margin-top:22px" data-topic="coaching">Ask about the package</a>
         </div>
         <div class="rows" id="coachRows"></div>
       </div>
@@ -568,7 +567,7 @@ details p{color:#D9D5CC;margin:0 0 18px}
     </div>
     <form class="form" id="enquiry" novalidate>
       <div class="two"><div class="f"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div><div class="f"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required></div></div>
-      <div class="f"><label for="c-topic">What's it about?</label><select id="c-topic"><option value="coaching">1-on-1 coaching call</option><option value="report">Custom opposition report</option><option value="licence">School or club licence</option><option value="partner">Partnership or sponsorship</option><option value="other">Something else</option></select></div>
+      <div class="f"><label for="c-topic">What's it about?</label><select id="c-topic"><option value="coaching">Game model, workflow and technical team installation</option><option value="report">Custom opposition report</option><option value="licence">School or club licence</option><option value="partner">Partnership or sponsorship</option><option value="other">Something else</option></select></div>
       <div class="f"><label for="c-org">Club, school or organisation</label><input id="c-org" autocomplete="organization"></div>
       <div class="f"><label for="c-msg">Message</label><textarea id="c-msg" rows="5" maxlength="5000" required></textarea></div>
       <div hidden><label for="c-website">Leave this empty</label><input id="c-website" tabindex="-1" autocomplete="off"></div>
@@ -594,7 +593,7 @@ details p{color:#D9D5CC;margin:0 0 18px}
       <p class="muted" style="font-size:15px">Tactical coachbooks, coaching templates and analysis for any coach, anywhere. #StrategyForge #ForgeThePlan</p>
     </div>
     <div><h4>Shop</h4><ul><li><a href="#coachbooks">Forge Coachbooks</a></li><li><a href="#templates">Forge Templates</a></li><li><a href="#free">Free starter pack</a></li></ul></div>
-    <div><h4>Coaching</h4><ul><li><a href="#coaching">1-on-1 calls</a></li><li><a href="#coaching">Opposition reports</a></li><li><a href="#contact">Club licences</a></li></ul></div>
+    <div><h4>Coaching</h4><ul><li><a href="#work-with-us">Team installation</a></li><li><a href="#coaching">Opposition reports</a></li><li><a href="#contact">Club licences</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="#tools-and-partners">Tools and Partners</a></li><li><a href="/blog">Blog</a></li><li><a href="#contact">Partnerships</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
   <div class="legal"><span>© 2026 StrategyForge Football. All rights reserved.</span><span>Prices in US dollars (USD).</span></div>
@@ -628,7 +627,7 @@ const books=[
 $("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n.replace(/\w+(-\w+)+/,"<span style='white-space:nowrap'>$&</span>")}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$8.99</b></div></article>`).join("");
 
 const coach=[
- {n:"1-on-1 video call",d:"60 minutes on your game model, your sessions or your analysis.",p:"$25"},
+ {n:"Game model + workflow + technical team installation",d:"One complete package: we set your game model with you, build the weekly coaching workflow around it, and get your technical team working from the same plan.",p:"$167"},
  {n:"Custom opposition report",d:"Send footage of a named opponent and get their patterns, threats and a plan to beat them. From February.",p:"$167"}
 ];
 $("#coachRows").innerHTML=coach.map(c=>`<div class="row"><h3>${c.n}</h3><span class="amt">${c.p}</span><p>${c.d}</p></div>`).join("");

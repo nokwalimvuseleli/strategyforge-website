@@ -2,7 +2,7 @@
 const { okEmail, line, handler } = require("./_mail");
 
 const TOPICS = {
-  coaching: "1-on-1 coaching call",
+  coaching: "Game model, workflow and technical team installation",
   report: "Custom opposition report",
   licence: "School or club licence",
   partner: "Partnership or sponsorship",
