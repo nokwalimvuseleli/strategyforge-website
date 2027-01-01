@@ -13,7 +13,7 @@ const BOOKS = {
   "1-4-2-2-2-coachbook": { name: "The 1-4-2-2-2 Coachbook", file: "StrategyForge-The-1-4-2-2-2-Coachbook.pdf", sha: "51a4ada5b88b7904c05992c9b58c9417eae2f1ae11131c4c013bec55a3eff7e1" },
   "1-3-5-2-coachbook": { name: "The 1-3-5-2 Coachbook", file: "StrategyForge-The-1-3-5-2-Coachbook.pdf", sha: "0e2763b4d8595d3da49ab6ecddc7e4328f5969bd510f260ccffd6dbc6bc01cd2" },
   "1-4-3-2-1-coachbook": { name: "The 1-4-3-2-1 Coachbook", file: "StrategyForge-The-1-4-3-2-1-Coachbook.pdf", sha: "a7ea39fb52719448d77eaf99829be2dc2939da6ce44f2dc1b43a4e05ac82b9b9" },
-  "set-piece-coachbook": { name: "The Set-Piece Coachbook", file: "StrategyForge-The-Set-Piece-Coachbook.pdf", sha: "6438c18055683899fe7b732e4ed6ddc5ca267c45f25650b03c0cc4ade8ad219e" },
+  "set-piece-coachbook": { name: "The Set-Piece Coachbook", file: "StrategyForge-The-Set-Piece-Coachbook.pdf", sha: "fb932044107b03241b4c8cd56ae3e6bf5379510090d52923ee8c58afbd7d129d" },
   "tactical-periodisation-coachbook": { name: "Tactical Periodisation Coachbook", file: "StrategyForge-Tactical-Periodisation-Coachbook.pdf", sha: "5abce7493b315ecadbdfad6bb2c2a2e050318e69466c1edc5e2823f5f9250d3d" },
   "modern-trends-in-build-up-coachbook": { name: "Modern Trends in Build-Up Coachbook", file: "StrategyForge-Modern-Trends-in-Build-Up-Coachbook.pdf", sha: "13b8a869a9a04a5c0bb1571b7245cee337e1f50feb1fab4698cf76c2ebe08d2c" },
   "1-3-1-3-3-coachbook": { name: "The 1-3-1-3-3 Coachbook", file: "StrategyForge-The-1-3-1-3-3-Coachbook.pdf", sha: "e7103c35c744e6f5f6585c0b6674b09922a41943badbd59565d5db6e93463c79" },
