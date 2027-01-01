@@ -58,6 +58,10 @@ It's licensed for you and your team. For a school or club library, reply to this
 
 Your order number is ${order.reference}. If anything is wrong with your book or your payment, reply to this email and we'll help.
 
+At checkout you asked us to send your order straight away, and accepted that you can't cancel it for a change of mind once it's sent. You still get a replacement or a refund if a book is faulty, missing or not as described.
+Terms: https://www.strategyforgefootball.com/terms
+Refunds: https://www.strategyforgefootball.com/refunds
+
 StrategyForge Football
 https://www.strategyforgefootball.com/`,
   attachments: [{ filename: book.file, content: pdf, contentType: "application/pdf" }],

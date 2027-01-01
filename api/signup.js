@@ -23,7 +23,7 @@ Thank you for signing up. Your free copy of The 1-3-4-3 Coachbook is attached to
 
 Inside are 48 pages, 36 tactics boards and 20 training sessions, set out as four weeks of five. If you're preparing for your next match, go straight to the matchups on page 29 and the session finder on page 32.
 
-You'll also get Forge Notes, our Friday email with one breakdown, one drill and one useful idea. If you'd rather not, or you didn't ask for this, reply with "unsubscribe" and we'll take you off the list.
+You'll also get Forge Notes, our Friday email with one breakdown, one drill and one useful idea. If you'd rather not, or you didn't ask for this, reply with "unsubscribe" and we'll take you off the list. How we use your details: https://www.strategyforgefootball.com/privacy
 
 StrategyForge Football
 https://www.strategyforgefootball.com/`,
