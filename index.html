@@ -229,7 +229,7 @@ body .count .when{background:none;border:0;box-shadow:none}
   <span id="playbooks"></span><!-- keeps old #playbooks links working -->
   <div class="wrap" id="ebooks">
     <span class="plan">Forge Coachbooks</span>
-    <h2>Ebooks, $9 each.</h2>
+    <h2>Ebooks, $8.99 each.</h2>
     <p class="lead muted">Eleven StrategyForge Coachbooks on formations, build-up, set pieces and training. Each one is a PDF with tactics boards and session plans.</p>
     <div class="cards books" id="books"></div>
     <a class="btn" href="#contact" data-topic="other">Ask about an ebook</a>
@@ -616,7 +616,7 @@ const books=[
  {n:"The 1-3-1-3-3 Coachbook",f:"1-3-1-3-3-coachbook",g:78,s:20},
  {n:"The Positional Play Coachbook",f:"positional-play-coachbook",g:55,s:10}
 ];
-$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n.replace(/\w+(-\w+)+/,"<span style='white-space:nowrap'>$&</span>")}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$9</b></div></article>`).join("");
+$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n.replace(/\w+(-\w+)+/,"<span style='white-space:nowrap'>$&</span>")}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$8.99</b></div></article>`).join("");
 
 const coach=[
  {n:"1-on-1 video call",d:"60 minutes on your game model, your sessions or your analysis.",p:"$25"},
