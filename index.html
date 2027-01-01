@@ -162,7 +162,7 @@ body .count .when{background:none;border:0;box-shadow:none}
 <section class="band grid-bg hero" id="top">
   <div class="wrap hero-in">
     <div>
-      <span class="plan">Launching Monday 12 January 2027</span>
+      <span class="plan" id="launch">Launching Saturday 2 January 2027</span>
       <h1>Where game plans are forged.</h1>
       <p class="lead">StrategyForge Football turns real matches into plans, drills and templates you can use this week. Pro-club methods, explained so you can run them on Tuesday, wherever you coach.</p>
       <div class="count" id="count" aria-live="polite">
@@ -691,11 +691,11 @@ const coach=[
 $("#coachRows").innerHTML=coach.map(c=>`<div class="row"><h3>${c.n}</h3><span class="amt">${c.p}</span><p>${c.d}</p></div>`).join("");
 
 /* launch countdown */
-const launch=new Date("2027-01-11T22:00:00Z");
+const launch=new Date("2027-01-01T22:00:00Z");
 /* change a figure, and animate it only when it really changes */
 const put=(el,v)=>{v=String(v);if(el.textContent===v)return;el.textContent=v;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")};
 const tick=()=>{const ms=launch-Date.now();
- if(ms<=0){$("#count").innerHTML='<p class="when" style="max-width:none;color:var(--molten)">We\'re live. Browse the coachbooks below.</p>';return clearInterval(cd)}
+ if(ms<=0){$("#launch").textContent="Launched 2 January 2027";$("#count").innerHTML='<p class="when" style="max-width:none;color:var(--molten)">We\'re live. Browse the coachbooks below.</p>';return clearInterval(cd)}
  const m=Math.floor(ms/6e4);put($('[data-u=d]'),Math.floor(m/1440));put($('[data-u=h]'),String(Math.floor(m/60)%24).padStart(2,"0"));put($('[data-u=m]'),String(m%60).padStart(2,"0"))};
 const cd=setInterval(tick,15000);tick();
 
