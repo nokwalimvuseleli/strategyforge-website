@@ -20,6 +20,8 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: "invalid" });
   const books = pick(b.books), email = line(b.email, 254);
   if (!Array.isArray(b.books) || !books || !okEmail(email)) return res.status(400).json({ ok: false, error: "invalid" });
+  /* The buyer ticks a box: send the books at once, and accept the terms and the refund policy. */
+  if (b.agreed !== true) return res.status(400).json({ ok: false, error: "not_agreed" });
   if (mode() === "off") return res.status(503).json({ ok: false, error: "closed" });
   if (mode() === "test" && email.toLowerCase() !== MAILBOX) return res.status(403).json({ ok: false, error: "test_only" });
   if (tooMany(address(req))) return res.status(429).json({ ok: false, error: "busy" });
@@ -33,7 +35,8 @@ module.exports = async (req, res) => {
       email, amount: String(amount), currency: "ZAR", reference, callback_url: `${SITE}/thank-you`,
       metadata: JSON.stringify({
         books: slugs, email, amount, sign: sign(reference, slugs, email, amount), cancel_action: `${SITE}/#coachbooks`,
-        custom_fields: [{ display_name: "Coachbooks", variable_name: "coachbooks", value: books.map(x => x.name).join(", ") }],
+        custom_fields: [{ display_name: "Coachbooks", variable_name: "coachbooks", value: books.map(x => x.name).join(", ") },
+          { display_name: "Agreed to terms, refund policy and immediate delivery", variable_name: "agreed", value: new Date().toISOString() }],
       }),
     });
     return res.status(200).json({ ok: true, url: d.authorization_url });
