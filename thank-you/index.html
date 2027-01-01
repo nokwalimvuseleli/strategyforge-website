@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your order | StrategyForge Football</title>
+<meta name="theme-color" content="#15171C">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/crest-sm.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600&family=Cinzel:wght@700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="StrategyForge Football home"><img src="/assets/crest-sm.png" alt="" width="34" height="42"><span class="word">STRATEGY<b>FORGE</b><small>FOOTBALL</small></span></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="links" id="links">
+      <li><a href="/#coachbooks">Coachbooks</a></li><li><a href="/#templates">Templates</a></li><li><a href="/#coaching">Coaching</a></li><li><a href="/blog">Blog</a></li><li><a href="/#tools-and-partners">Tools and Partners</a></li><li><a href="/#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="/#free">Get the free pack</a>
+  </nav>
+</header>
+<main class="band"><div class="wrap">
+  <span class="plan">Your order</span>
+  <h1 id="h">Checking your payment.</h1>
+  <p class="lead" id="p" role="status">This takes a few seconds. Please keep this page open.</p>
+  <p class="muted" id="n"></p>
+  <p><a class="btn" href="/#coachbooks">Back to the Coachbooks</a></p>
+  <noscript><p>Your Coachbook is sent to your email once the payment is confirmed. If it doesn't arrive, email info@strategyforgefootball.com.</p></noscript>
+</div></main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="/"><img src="/assets/crest-sm.png" alt="" width="34" height="42"><span class="word">STRATEGY<b>FORGE</b><small>FOOTBALL</small></span></a>
+      <p class="tagl">Read the game. <span>Forge the plan.</span></p>
+      <p class="muted" style="font-size:15px">Tactical coachbooks, coaching templates and analysis for any coach, anywhere. #StrategyForge #ForgeThePlan</p>
+    </div>
+    <div><h4>Shop</h4><ul><li><a href="/#coachbooks">Forge Coachbooks</a></li><li><a href="/#templates">Forge Templates</a></li><li><a href="/#free">Free starter pack</a></li></ul></div>
+    <div><h4>Coaching</h4><ul><li><a href="/#coaching">1-on-1 calls</a></li><li><a href="/#coaching">Opposition reports</a></li><li><a href="/#contact">Club licences</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/#tools-and-partners">Tools and Partners</a></li><li><a href="/blog">Blog</a></li><li><a href="/#contact">Partnerships</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 StrategyForge Football. All rights reserved.</span><span>Prices in US dollars (USD).</span></div>
+</footer>
+<script>
+const m=document.getElementById("menu"),l=document.getElementById("links");
+m.addEventListener("click",()=>m.setAttribute("aria-expanded",l.classList.toggle("open")));
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),ref=new URLSearchParams(location.search).get("reference")||"";
+let email="";try{email=sessionStorage.getItem("sff-email")||""}catch{}
+const show=(h,p,n="")=>{$("h").textContent=h;$("p").textContent=p;$("n").textContent=n};
+const help="Need help? Email info@strategyforgefootball.com"+(ref?` with your order number, ${ref}.`:".");
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ if(!ref)return show("No order here.","This page opens after you buy a Coachbook.",help);
+ for(let i=0;i<8;i++){
+  if(i)await wait(5000);
+  let d;try{d=await(await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference:ref})})).json()}catch{continue}
+  if(d.state==="sent")return show("Your book is on its way.",`${d.book||"Your Coachbook"} has been emailed to ${email||"you"} as a PDF. If you don't see it in a few minutes, check your spam folder.`,`Wrong email address, or no book? Email info@strategyforgefootball.com with your order number, ${ref}.`);
+  if(d.state==="unpaid")return show("The payment didn't go through.","You haven't been sent a book. You can go back and try again.",help);
+  if(d.error==="unknown"||d.error==="invalid")return show("We can't find that order.","If you were charged, email us and we'll put it right.",help);
+ }
+ show("This is taking longer than usual.","If your payment went through, your book will be emailed to you as soon as it's confirmed. Please don't pay again.",help);
+})();
+}
+</script>
+</body>
+</html>

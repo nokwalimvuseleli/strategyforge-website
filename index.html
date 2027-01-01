@@ -224,6 +224,10 @@ body .count .when{background:none;border:0;box-shadow:none}
 .cards.books{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px}
 .books .card{padding:14px}.books img{width:100%;border-radius:6px;margin-bottom:14px}.books h3{font-size:18px}.books .foot{font-size:13px}
 @media(max-width:900px){.cards.books{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.cards.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.books .card{padding:10px}.books h3{font-size:16px}}
+.books .buy[hidden]{display:none}.books .buy{width:100%;margin-top:14px;padding:0 10px}
+.shop{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:28px;border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--chalk);box-shadow:0 30px 80px #000}
+.shop::backdrop{background:rgba(9,10,13,.75)}.shop h3{margin-bottom:6px}.shop label{display:block;font:600 15px var(--sub);margin:18px 0 6px}
+.shop .price{font:400 26px var(--h);margin:0 0 12px}.shop .small{font-size:15px;color:#D9D5CC;margin:0}.shop .acts{display:grid;gap:10px;margin-top:18px}
 </style>
 <section class="band grid-bg" id="coachbooks">
   <span id="playbooks"></span><!-- keeps old #playbooks links working -->
@@ -234,6 +238,17 @@ body .count .when{background:none;border:0;box-shadow:none}
     <div class="cards books" id="books"></div>
     <a class="btn" href="#contact" data-topic="other">Ask about an ebook</a>
   </div>
+  <dialog class="shop" id="shop" aria-labelledby="b-name">
+    <form id="buy" novalidate>
+      <h3 id="b-name"></h3>
+      <p class="price">$8.99</p>
+      <p class="small" id="b-note"></p>
+      <label for="b-email">Where should we send the book?</label>
+      <input id="b-email" name="email" type="email" autocomplete="email" placeholder="you@club.com" required>
+      <p class="msg" id="b-msg" role="status"></p>
+      <div class="acts"><button class="btn" type="submit">Continue to payment</button><button class="btn ghost" type="button" id="b-close">Cancel</button></div>
+    </form>
+  </dialog>
 </section>
 
 <style>
@@ -537,7 +552,7 @@ details p{color:#D9D5CC;margin:0 0 18px}
 <section class="band deep">
   <div class="wrap faq">
     <h2>Questions coaches ask.</h2>
-    <details><summary>How do I pay?</summary><p>By card through our online store, or with PayPal. Prices are in US dollars. Schools and clubs can ask for an invoice and pay by bank transfer.</p></details>
+    <details><summary>How do I pay?</summary><p>By card, on Paystack's secure checkout. We never see your card details. Prices are in US dollars, and the checkout charges the same amount in rand (ZAR). Your bank converts it to your currency, so the final amount can differ slightly, and some banks add a foreign transaction fee. Schools and clubs can ask for an invoice and pay by bank transfer.</p></details>
     <details><summary>How do the coachbooks and templates arrive?</summary><p>Straight to your email as a download right after you pay. The PDFs are made for a phone screen and a data budget, so you can share a session with your staff on WhatsApp. Templates come as PowerPoint files you can edit.</p></details>
     <details><summary>Can I share a coachbook with my whole club?</summary><p>Each purchase is licensed for one coach and their team. For a school or club library, contact us and we'll quote a licence.</p></details>
     <details><summary>Do you use real club footage?</summary><p>Paid products use only our own diagrams and tactics-board recreations. No club badges, broadcast clips or player photos we don't own.</p></details>
@@ -625,7 +640,28 @@ const books=[
  {n:"The 1-3-1-3-3 Coachbook",f:"1-3-1-3-3-coachbook",g:78,s:20},
  {n:"The Positional Play Coachbook",f:"positional-play-coachbook",g:55,s:10}
 ];
-$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n.replace(/\w+(-\w+)+/,"<span style='white-space:nowrap'>$&</span>")}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$8.99</b></div></article>`).join("");
+$("#books").innerHTML=books.map(b=>`<article class="card"><img src="assets/ebooks/${b.f}.jpg" alt="Cover of ${b.n}" width="480" height="679" loading="lazy"><h3>${b.n.replace(/\w+(-\w+)+/,"<span style='white-space:nowrap'>$&</span>")}</h3><div class="foot"><span>${b.g} pages<br>${b.s} sessions</span><b>$8.99</b></div><button class="btn buy" type="button" data-book="${b.f}" aria-label="Buy ${b.n}" hidden>Buy</button></article>`).join("");
+
+/* shop: the Buy buttons appear only when /api/checkout says payments are on. With a Paystack test key they show only at /?test */
+{
+const shop=$("#shop"),msg=$("#b-msg"),go=$("#buy button");let book,zar;
+fetch("/api/checkout").then(r=>r.json()).then(d=>{
+ if(d.mode!=="live"&&!(d.mode==="test"&&new URLSearchParams(location.search).has("test")))return;
+ zar=d.zar;document.querySelectorAll("[data-book]").forEach(b=>{b.hidden=false})}).catch(()=>{});
+$("#books").addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;book=books.find(x=>x.f===b.dataset.book);
+ $("#b-name").textContent=book.n;msg.textContent="";
+ $("#b-note").textContent=`The checkout charges this in rand, about ZAR ${zar}. Your bank converts it to your own currency and may add a small fee. The book is emailed to you as a PDF right after you pay.`;
+ shop.showModal()});
+$("#b-close").addEventListener("click",()=>shop.close());
+addEventListener("pageshow",()=>{go.disabled=false;msg.textContent=""});
+$("#buy").addEventListener("submit",async e=>{e.preventDefault();if(go.disabled)return;const email=$("#b-email").value.trim();
+ if(!okEmail(email)){msg.textContent="Please enter a valid email address.";return}
+ go.disabled=true;msg.textContent="Opening the secure checkout...";let d={};
+ try{d=await(await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({book:book.f,email})})).json()}catch{}
+ if(d.ok===true&&/^https:\/\/checkout\.paystack\.com\//.test(d.url)){try{sessionStorage.setItem("sff-email",email)}catch{}location.href=d.url;return}
+ go.disabled=false;
+ msg.textContent=d.error==="busy"?"Too many tries. Please wait ten minutes and try again.":d.error==="invalid"?"Please check the email address.":"Sorry, the checkout didn't open, and you haven't been charged. Please try again, or email info@strategyforgefootball.com."});
+}
 
 const coach=[
  {n:"1-on-1 video call",d:"60 minutes on your game model, your sessions or your analysis.",p:"$25"},
