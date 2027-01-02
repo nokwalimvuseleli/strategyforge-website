@@ -444,7 +444,7 @@ body .count .when{background:none;border:0;box-shadow:none}
 <section class="band warm" id="courses">
   <div class="wrap">
     <span class="plan">Courses</span>
-    <h2>Courses, $38.78 each.</h2>
+    <h2>Courses from $15.</h2>
     <p class="lead muted">Four courses for coaches, scouts and analysts. Ask about the one you want, and we'll confirm how it works before you pay.</p>
     <div class="cards courses" id="courseCards"></div>
   </div>
@@ -711,12 +711,12 @@ const coach=[
 $("#coachRows").innerHTML=coach.map(c=>`<div class="row"><h3>${c.n}</h3><span class="amt">${c.p}</span><p>${c.d}</p></div>`).join("");
 
 const courses=[
- {n:"Opponent Analysis Course",d:"Study how the next opponent plays, and turn what you find into a plan for your team."},
- {n:"Technical Scouting Report Writing Course",d:"Watch a player with a clear purpose, and write a scouting report that others can act on."},
- {n:"Match Analysis Course",d:"Review a match phase by phase, and pick out what to work on in training next."},
- {n:"Data Analysis Course",d:"Read football numbers in context, and use them to back up what you see on the pitch."}
+ {n:"Opponent Analysis Course",d:"Study how the next opponent plays, and turn what you find into a plan for your team.",p:"$38.78"},
+ {n:"Technical Scouting Report Writing Course",d:"Watch a player with a clear purpose, and write a scouting report that others can act on.",p:"$15"},
+ {n:"Match Analysis Course",d:"Review a match phase by phase, and pick out what to work on in training next.",p:"$38.78"},
+ {n:"Data Analysis Course",d:"Read football numbers in context, and use them to back up what you see on the pitch.",p:"$38.78"}
 ];
-$("#courseCards").innerHTML=courses.map(c=>`<article class="card"><h3>${c.n}</h3><p>${c.d}</p><div class="foot"><span>Course</span><b>$38.78</b></div><a class="btn" href="#contact" data-topic="course" data-course="${c.n}" aria-label="Ask about the ${c.n}">Ask about this course</a></article>`).join("");
+$("#courseCards").innerHTML=courses.map(c=>`<article class="card"><h3>${c.n}</h3><p>${c.d}</p><div class="foot"><span>Course</span><b>${c.p}</b></div><a class="btn" href="#contact" data-topic="course" data-course="${c.n}" aria-label="Ask about the ${c.n}">Ask about this course</a></article>`).join("");
 /* name the chosen course in the message, without touching anything the visitor has typed */
 let courseMsg="";
 document.querySelectorAll("[data-course]").forEach(a=>a.addEventListener("click",()=>{const m=$("#c-msg");if(m.value.trim()&&m.value!==courseMsg)return;m.value=courseMsg=`I'd like to know more about the ${a.dataset.course}.`}));
